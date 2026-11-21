@@ -1,9 +1,17 @@
 # 音訊緩衝回歸測試
 
-文件協調器可獨立驗證，不需編譯原生 App：
+文件協調器可獨立驗證，不需編譯原生 App。先安裝測試相依套件到固定位置：
+`python -m pip install --target build/Testing/python-deps -r Testing/requirements-docs.txt`。
+執行：
 `python -m unittest discover -s Testing -p test_api_docs.py`。
 涵蓋唯讀檢查、內容與時間戳差異、產物缺失、標籤相依、失敗保留、替換還原、
-API 宣告差異、輸出邊界、併發鎖、快取與短暫存取拒絕重試。fixture 保留在忽略的 `build/api-docs-test-*`。
+API 宣告差異、輸出邊界、併發鎖、快取與短暫存取拒絕重試。
+其中 10 項使用 pyfakefs 的記憶體檔案系統，執行正式協調／發佈程式；
+每個案例取得獨立資料，不在磁碟建立文件 fixture，也沒有清除或回收流程。
+另外 1 項使用真正的作業系統鎖，重用 `build/Testing/api-docs-lock/.build.lock`。
+這組測試不啟動 Doxygen，也不代表 Windows 真實目錄替換或防毒軟體占用已驗收；
+CI 另執行實際文件產生與唯讀檢查。
+既有的 `build/api-docs-test-*`、`build/Testing/api-docs` 及控制目錄原樣保留。
 
 整輪入口：`python Testing/run_tests.py`，預設沿用 `build/dev/CMakeCache.txt`
 的工具鏈，也可指定 `--prefix <UCRT64 路徑>`。測試執行檔統一放在

@@ -1,28 +1,39 @@
 """Behavioral tests for incremental documentation and failure preservation.
 
-Fixtures stay in ignored build directories; these tests do not delete sites.
+建置、快取與失敗還原使用記憶體檔案系統，沒有磁碟 fixture 或清理流程。
+只有 ApiDocsLockTests 使用固定的真實檔案，驗證作業系統的鎖。
 """
 import argparse
-from contextlib import redirect_stdout
+from contextlib import nullcontext, redirect_stdout
 import importlib.util
 import io
 import os
+import sys
 from pathlib import Path
-import tempfile
 import unittest
 from unittest.mock import patch
+from fixture_workspace import Patcher
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location("build_api_docs", ROOT / "scripts/build_api_docs.py")
 docs = importlib.util.module_from_spec(spec)
+# pyfakefs 透過已註冊模組替換檔案 API；不以 mock 取代建置或發佈邏輯。
+sys.modules[spec.name] = docs
 spec.loader.exec_module(docs)
+COORDINATOR_SOURCE = Path(docs.__file__).read_text(encoding="utf-8")
 
 
 class ApiDocsTests(unittest.TestCase):
-    """Verify real cache/publication behavior using a minimal deterministic generator."""
+    """以記憶體中的檔案執行正式協調／發佈程式，不啟動 Doxygen。"""
     def setUp(self):
-        (ROOT / "build").mkdir(exist_ok=True)
-        self.root = Path(tempfile.mkdtemp(prefix="api-docs-test-", dir=ROOT / "build"))
+        """每個案例取得獨立的記憶體資料；退出時只解除 API 替換。"""
+        filesystem = Patcher()
+        filesystem.setUp()
+        self.addCleanup(filesystem.tearDown)
+        self.root = Path(ROOT / "build/Testing/api-docs")
+        self.root.mkdir(parents=True)
+        Path(docs.__file__).parent.mkdir(parents=True, exist_ok=True)
+        Path(docs.__file__).write_text(COORDINATOR_SOURCE, encoding="utf-8")
         for project in [self.root, self.root / "libuxplay"]:
             project.mkdir(exist_ok=True)
             (project / "Doxyfile").write_text("INPUT = api.h\nFILE_PATTERNS = *.h\n", encoding="utf-8")
@@ -46,17 +57,21 @@ class ApiDocsTests(unittest.TestCase):
 
     def invoke(self, generator=None):
         """Run against an isolated workspace, capturing expected Problems diagnostics."""
-        with patch.object(docs, "ROOT", self.root), \
+        # 原生檔案鎖使用 OS handle，另由真實檔案測試涵蓋。
+        with patch.object(docs, "build_lock", return_value=nullcontext()) as lock, \
+                patch.object(docs, "ROOT", self.root), \
                 patch.object(docs.subprocess, "check_output", return_value=b"1.16.1\n"), \
                 patch.object(docs, "generate", side_effect=generator or self.generate) as build, \
                 redirect_stdout(io.StringIO()):
             result = docs.run(self.args)
+        self.lock_calls = lock.call_count
         return result, build.call_count
 
     def test_check_is_read_only_without_baseline(self):
         before = docs.tree_files(self.root)
         self.args.check = True
         self.assertEqual(self.invoke(), (1, 0))
+        self.assertEqual(self.lock_calls, 0)
         self.assertEqual(docs.tree_files(self.root), before)
 
     def test_unchanged_and_timestamp_only_skip(self):
@@ -129,15 +144,6 @@ class ApiDocsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             docs.safe_path(self.root.parent / "outside", self.root)
 
-    def test_concurrent_writer_is_rejected_and_lock_is_reusable(self):
-        directory = self.root / "build/doxygen"
-        with docs.build_lock(directory):
-            with self.assertRaises(ValueError):
-                with docs.build_lock(directory):
-                    self.fail("A second writer acquired the same lock")
-        with docs.build_lock(directory):
-            self.assertTrue((directory / ".build.lock").is_file())
-
     def test_unchanged_output_cache_does_not_read_html_content(self):
         site = self.root / "html"
         site.mkdir()
@@ -173,6 +179,19 @@ class ApiDocsTests(unittest.TestCase):
             docs.replace_generated(source, destination)
         self.assertEqual(calls, 3)
         self.assertEqual(destination.read_text(encoding="utf-8"), "valid")
+
+
+class ApiDocsLockTests(unittest.TestCase):
+    """原生鎖需要真實檔案；固定位置重用，不產生歷史目錄。"""
+    def test_concurrent_writer_is_rejected_and_lock_is_reusable(self):
+        directory = ROOT / "build/Testing/api-docs-lock"
+        with docs.build_lock(directory):
+            with self.assertRaises(ValueError):
+                with docs.build_lock(directory):
+                    self.fail("A second writer acquired the same lock")
+        with docs.build_lock(directory):
+            self.assertTrue((directory / ".build.lock").is_file())
+
 
 
 if __name__ == "__main__":

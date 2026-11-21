@@ -1,0 +1,2 @@
+# In-memory filesystem for documentation coordinator tests only.
+pyfakefs==6.3.2

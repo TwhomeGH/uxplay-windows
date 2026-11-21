@@ -8,6 +8,8 @@ on:
       - 'scripts/build_docs.ps1'
       - 'scripts/build_api_docs.py'
       - 'Testing/test_api_docs.py'
+      - 'Testing/fixture_workspace.py'
+      - 'Testing/requirements-docs.txt'
       - 'src/**'
       - 'libuxplay'
       - 'libuxplay/**'
@@ -19,6 +21,8 @@ on:
       - 'scripts/build_docs.ps1'
       - 'scripts/build_api_docs.py'
       - 'Testing/test_api_docs.py'
+      - 'Testing/fixture_workspace.py'
+      - 'Testing/requirements-docs.txt'
       - 'src/**'
       - 'libuxplay'
       - 'libuxplay/**'
@@ -50,6 +54,7 @@ jobs:
 
       - name: Generate API reference
         run: |
+          python3 -m pip install --target build/Testing/python-deps -r Testing/requirements-docs.txt
           python3 -m unittest discover -s Testing -p test_api_docs.py
           python3 scripts/build_api_docs.py --force
           python3 scripts/build_api_docs.py --check
