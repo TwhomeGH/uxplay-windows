@@ -13,15 +13,16 @@
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--text);
-         font: 14px/1.5 "Segoe UI", "Microsoft JhengHei", sans-serif; }
+         font: 14px/1.5 "Segoe UI", "Microsoft JhengHei", sans-serif;
+         height: 100vh; overflow: hidden; display: flex; flex-direction: column; }
   header { padding: 16px 22px; border-bottom: 1px solid var(--border);
-           background: linear-gradient(180deg, #1b222d, #141820); }
+           background: linear-gradient(180deg, #1b222d, #141820); flex: 0 0 auto; }
   h1 { margin: 0 0 4px; font-size: 19px; }
   .meta { color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
   .layout { display: grid; grid-template-columns: 250px minmax(0, 1fr);
-            min-height: calc(100vh - 86px); }
+            min-height: 0; flex: 1 1 auto; overflow: hidden; }
   aside { border-right: 1px solid var(--border); padding: 14px;
-          background: var(--panel); }
+          background: var(--panel); overflow: auto; min-height: 0; }
   aside h2, section h2 { margin: 0 0 10px; font-size: 12px;
           letter-spacing: .08em; color: var(--muted); text-transform: uppercase; }
   button { font: inherit; cursor: pointer; }
@@ -31,9 +32,10 @@
   button.cat:hover { background: var(--panel2); }
   button.cat.active { background: #263a58; color: #dbe8ff; }
   button.cat .count { color: var(--muted); font-variant-numeric: tabular-nums; }
-  main { padding: 16px; min-width: 0; }
+  main { padding: 16px; min-width: 0; min-height: 0; overflow: hidden;
+         display: flex; flex-direction: column; }
   .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
-           gap: 10px; margin-bottom: 14px; }
+           gap: 10px; margin-bottom: 14px; flex: 0 0 auto; }
   .card { background: var(--panel); border: 1px solid var(--border);
           border-radius: 10px; padding: 10px 12px; }
   .card .label { color: var(--muted); font-size: 11px; }
@@ -41,16 +43,31 @@
   .card.error .value { color: var(--error); }
   .card.warn .value { color: var(--warn); }
   .card.ok .value { color: var(--ok); }
-  .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px;
+             margin-bottom: 10px; flex: 0 0 auto; }
   input[type=search], select { background: var(--panel2); color: var(--text);
           border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; }
-  input[type=search] { min-width: 240px; flex: 1 1 300px; }
-  .status { color: var(--muted); font-size: 12px; margin: 8px 0; }
+  input[type=search] { min-width: 240px; flex: 1 1 300px; height: 38px; }
+  .toolbar select { min-width: 128px; height: 38px; }
+  .toolbar .load { height: 38px; padding: 0 14px; }
+  .auto { display: inline-flex; align-items: center; gap: 6px; height: 38px;
+          color: var(--muted); font-size: 12px; padding: 0 4px; }
+  .status { color: var(--muted); font-size: 12px; margin: 8px 0; flex: 0 0 auto; }
+  .pager { display: flex; align-items: center; gap: 6px; margin-bottom: 8px;
+           flex: 0 0 auto; flex-wrap: wrap; }
+  .pager .load { height: 32px; padding: 0 10px; }
+  .pager span { color: var(--muted); font-size: 12px; min-width: 140px; text-align: center; }
+  .pager select { height: 32px; min-width: 90px; }
+  .tableWrap { flex: 1 1 auto; min-height: 120px; overflow: auto;
+               border: 1px solid var(--border); border-radius: 8px; }
   table { width: 100%; border-collapse: collapse; table-layout: fixed; }
   th, td { padding: 7px 8px; border-bottom: 1px solid var(--border);
            vertical-align: top; text-align: left; }
   th { position: sticky; top: 0; background: var(--panel); color: var(--muted);
        font-size: 11px; z-index: 1; }
+  th button { border: 0; background: transparent; color: inherit; padding: 0;
+              font: inherit; cursor: pointer; }
+  th button:hover { color: var(--text); }
   td.time { white-space: nowrap; color: var(--muted); font-size: 12px;
             width: 175px; }
   td.cat { width: 105px; color: var(--accent); font-size: 12px;
@@ -67,17 +84,21 @@
                 border: 1px solid var(--border); border-radius: 6px;
                 white-space: pre-wrap; font-size: 11px; color: #c7d2e4; }
   .empty { color: var(--muted); padding: 24px 0; text-align: center; }
-  .load { margin: 12px 0; padding: 8px 16px; border-radius: 8px;
+mark { background: #f5c542; color: #161616; border-radius: 2px; padding: 0 1px; }
+  .load { padding: 8px 16px; border-radius: 8px;
           border: 1px solid var(--border); background: var(--panel2);
           color: var(--text); }
-  .metrics { margin-top: 24px; }
+  .metrics { margin-top: 14px; flex: 0 0 auto; }
   .chart { width: 100%; height: 180px; background: var(--panel);
            border: 1px solid var(--border); border-radius: 10px; }
   .legend { color: var(--muted); font-size: 11px; margin: 6px 0; }
   @media (max-width: 820px) {
-    .layout { grid-template-columns: 1fr; }
+    body { height: auto; overflow: auto; display: block; }
+    .layout { display: block; overflow: visible; }
     aside { border-right: 0; border-bottom: 1px solid var(--border);
             max-height: 210px; overflow: auto; }
+    main { overflow: visible; }
+    .tableWrap { max-height: 60vh; }
     td.time { width: 125px; }
     td.cat { width: 78px; }
   }
@@ -110,14 +131,33 @@
         <option value="timeline">timeline</option>
       </select>
       <button class="load" id="refresh" type="button">重新載入</button>
+      <label class="auto"><input id="autoRefresh" type="checkbox"> 自動更新 3s</label>
     </div>
     <div class="status" id="status"></div>
-    <table>
-      <thead><tr><th>時間</th><th>分類</th><th>內容</th></tr></thead>
-      <tbody id="rows"></tbody>
-    </table>
-    <div class="empty" id="empty" hidden>沒有符合條件的事件。</div>
-    <button class="load" id="more" type="button" hidden>載入更多</button>
+    <div class="pager">
+      <button class="load" id="first" type="button">最前</button>
+      <button class="load" id="prev" type="button">上一頁</button>
+      <span id="pageInfo"></span>
+      <button class="load" id="next" type="button">下一頁</button>
+      <button class="load" id="last" type="button">最後</button>
+      <button class="load" id="latest" type="button">最新</button>
+      <select id="limit" title="每頁筆數">
+        <option value="100">100 / 頁</option>
+        <option value="300" selected>300 / 頁</option>
+        <option value="1000">1000 / 頁</option>
+      </select>
+    </div>
+    <div class="tableWrap">
+      <table>
+        <thead><tr>
+          <th><button id="sortTime" type="button" title="切換時間排序">時間 ▼</button></th>
+          <th>分類</th><th>內容</th>
+        </tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div class="empty" id="empty" hidden>沒有符合條件的事件。</div>
+      <button class="load" id="more" type="button" hidden>載入更多</button>
+    </div>
     <section class="metrics">
       <h2>系統指標</h2>
       <div class="legend" id="metricLegend">尚無 metrics。</div>
@@ -126,7 +166,7 @@
   </main>
 </div>
 <script>
-const state = { category: "", severity: "", source: "", q: "", offset: 0, limit: 300, total: 0 };
+const state = { category: "", severity: "", source: "", q: "", sort: "desc", offset: 0, limit: 300, total: 0 };
 const $ = (id) => document.getElementById(id);
 const esc = (value) => String(value ?? "");
 let searchTimer = 0;
@@ -137,6 +177,32 @@ function addText(parent, tag, text, className) {
   node.textContent = text;
   parent.appendChild(node);
   return node;
+}
+
+/* Highlight the active search term without inserting HTML from the bundle. */
+function addHighlightedText(parent, text) {
+  const needle = state.q.trim().toLowerCase();
+  const value = String(text ?? "");
+  if (!needle) {
+    addText(parent, "span", value);
+    return;
+  }
+  const lower = value.toLowerCase();
+  let start = 0;
+  let found = false;
+  while (start < value.length) {
+    const at = lower.indexOf(needle, start);
+    if (at < 0) break;
+    if (at > start) addText(parent, "span", value.slice(start, at));
+    addText(parent, "mark", value.slice(at, at + needle.length));
+    start = at + needle.length;
+    found = true;
+  }
+  if (!found) {
+    addText(parent, "span", value);
+    return;
+  }
+  if (start < value.length) addText(parent, "span", value.slice(start));
 }
 
 function stamp(value) {
@@ -178,6 +244,8 @@ function renderMeta(summary) {
     summary.path || "",
     summary.range ? `範圍 ${summary.range}` : "",
     manifest.app_version ? `版本 ${manifest.app_version}` : "",
+    summary.app_dir ? `來源 ${summary.app_dir}` : "",
+    summary.generated ? `建立 ${summary.generated}` : "",
     manifest.git_sha ? `SHA ${manifest.git_sha}` : "",
     manifest.build_type ? manifest.build_type : "",
     summary.last_status ? `狀態 ${summary.last_status}` : "",
@@ -216,7 +284,7 @@ function renderEvent(event) {
   addText(row, "td", event.category, "cat");
   const message = document.createElement("td");
   message.className = "msg";
-  addText(message, "span", event.message);
+  addHighlightedText(message, event.message);
   addText(message, "span", event.severity, "badge");
   addText(message, "span", event.source, "badge");
   if (event.fields && Object.keys(event.fields).length) {
@@ -226,8 +294,8 @@ function renderEvent(event) {
     summary.textContent = `${Object.keys(event.fields).length} 個欄位`;
     details.appendChild(summary);
     const pre = document.createElement("pre");
-    pre.textContent = Object.entries(event.fields)
-      .map(([key, value]) => `${key}=${value}`).join("\n");
+    addHighlightedText(pre, Object.entries(event.fields)
+      .map(([key, value]) => `${key}=${value}`).join("\n"));
     details.appendChild(pre);
     message.appendChild(details);
   }
@@ -239,6 +307,7 @@ async function loadEvents() {
   const params = new URLSearchParams({
     category: state.category, severity: state.severity,
     source: state.source, q: state.q,
+    sort: state.sort,
     offset: String(state.offset), limit: String(state.limit),
   });
   try {
@@ -248,8 +317,23 @@ async function loadEvents() {
     rows.replaceChildren();
     for (const event of data.events) rows.appendChild(renderEvent(event));
     $("empty").hidden = data.events.length !== 0;
+    if (!data.events.length) {
+      $("empty").textContent = state.q
+        ? `沒有符合「${state.q}」的事件。搜尋只作用於目前載入的 bundle，請確認 bundle 時間範圍包含目標 log。`
+        : "沒有符合條件的事件。";
+    }
     $("more").hidden = !data.hasMore;
-    $("status").textContent = `顯示 ${data.offset + data.events.length} / ${data.total} 筆`;
+    $("status").textContent = data.total
+      ? `顯示 ${data.offset + 1}–${data.offset + data.events.length} / ${data.total} 筆`
+      : `顯示 0 / ${data.total} 筆`;
+    $("pageInfo").textContent = data.total
+      ? `第 ${Math.floor(data.offset / state.limit) + 1} / ${Math.ceil(data.total / state.limit)} 頁`
+      : "第 1 / 1 頁";
+    $("first").disabled = data.offset === 0;
+    $("prev").disabled = data.offset === 0;
+    $("next").disabled = data.offset + data.events.length >= data.total;
+    $("last").disabled = data.offset + data.events.length >= data.total;
+    $("latest").disabled = state.sort === "desc" && data.offset === 0;
   } catch (error) {
     $("status").textContent = `載入失敗：${error.message}`;
   }
@@ -303,14 +387,51 @@ function scheduleSearch() {
 }
 
 $("search").addEventListener("input", (event) => { state.q = event.target.value; scheduleSearch(); });
+function setSort(sort) {
+  state.sort = sort;
+  state.offset = 0;
+  $("sortTime").textContent = `時間 ${sort === "desc" ? "▼" : "▲"}`;
+  loadEvents();
+}
+$("sortTime").addEventListener("click", () => {
+  setSort(state.sort === "desc" ? "asc" : "desc");
+});
 $("severity").addEventListener("change", (event) => { state.severity = event.target.value; state.offset = 0; loadEvents(); });
 $("source").addEventListener("change", (event) => { state.source = event.target.value; state.offset = 0; loadEvents(); });
 $("more").addEventListener("click", () => { state.offset += state.limit; loadEvents(); });
+$("first").addEventListener("click", () => { state.offset = 0; loadEvents(); });
+$("prev").addEventListener("click", () => { state.offset = Math.max(0, state.offset - state.limit); loadEvents(); });
+$("next").addEventListener("click", () => { state.offset += state.limit; loadEvents(); });
+$("last").addEventListener("click", () => {
+  state.offset = Math.max(0, (Math.ceil(state.total / state.limit) - 1) * state.limit);
+  loadEvents();
+});
+$("latest").addEventListener("click", () => setSort("desc"));
+$("limit").addEventListener("change", (event) => {
+  state.limit = Number(event.target.value) || 300;
+  state.offset = 0;
+  loadEvents();
+});
 $("refresh").addEventListener("click", async () => {
   try { await getJson("/api/reload"); } catch (error) { /* keep old snapshot */ }
   loadSummary();
   state.offset = 0;
   loadEvents();
+});
+
+let autoTimer = 0;
+function setAutoRefresh(enabled) {
+  clearInterval(autoTimer);
+  autoTimer = 0;
+  if (!enabled) return;
+  autoTimer = setInterval(async () => {
+    try { await getJson("/api/reload"); } catch (error) { return; }
+    loadSummary();
+    loadEvents();
+  }, 3000);
+}
+$("autoRefresh").addEventListener("change", (event) => {
+  setAutoRefresh(event.target.checked);
 });
 
 loadSummary();

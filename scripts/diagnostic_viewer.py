@@ -22,14 +22,16 @@ import webbrowser
 import zipfile
 from collections import Counter
 from dataclasses import dataclass, field
+from datetime import datetime
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import socket
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
 ROOT = Path(__file__).resolve().parent
 TEMPLATE = ROOT / "diagnostic_viewer.html"
 DEFAULT_HOST = "127.0.0.1"
-DEFAULT_PORT = 8766
+DEFAULT_PORT = 18766
 MAX_LOG_EVENTS = 12000
 
 LOG_LINE = re.compile(
@@ -121,6 +123,26 @@ def category_for(message: str) -> tuple[str, str]:
     if "starting uxplay engine" in lowered:
         return "engine", "starting"
     return "app", message
+
+
+def sort_timestamp(value: str) -> str:
+    """Normalize ISO and Chinese-locale timestamps for chronological sorting."""
+    text = (value or "").strip().replace("T", " ")
+    if not text:
+        return "9999-99-99 99:99:99"
+    # Timeline.txt may contain dated labels such as 2026/11/17 上午 06:32:50.
+    text = text.replace("上午", "AM").replace("下午", "PM").replace("/", "-")
+    for fmt in (
+        "%Y-%m-%d %p %H:%M:%S.%f",
+        "%Y-%m-%d %p %H:%M:%S",
+        "%Y-%m-%d %H:%M:%S.%f",
+        "%Y-%m-%d %H:%M:%S",
+    ):
+        try:
+            return datetime.strptime(text, fmt).isoformat(sep=" ")
+        except ValueError:
+            continue
+    return text
 
 
 def parse_log(path: Path) -> list[Event]:
@@ -303,7 +325,7 @@ def summarize(path: Path, events: list[Event], metrics: list[Metric],
     manifest = manifest or {}
     categories = Counter(event.category for event in events)
     severities = Counter(event.severity for event in events)
-    times = sorted(event.ts for event in events if event.ts)
+    times = sorted(sort_timestamp(event.ts) for event in events if event.ts)
     low_fps = sum(
         1 for event in events
         if event.category == "video" and "low_fps" in event.message.lower()
@@ -325,6 +347,7 @@ def summarize(path: Path, events: list[Event], metrics: list[Metric],
         "name": path.name,
         "generated": manifest.get("created_at", ""),
         "app_version": manifest.get("app_version", ""),
+        "app_dir": manifest.get("app_dir", ""),
         "git_sha": manifest.get("git_sha", ""),
         "build_type": manifest.get("build_type", ""),
         "range": f"{times[0]} ~ {times[-1]}" if times else "無時間戳",
@@ -451,6 +474,10 @@ class ViewerHandler(BaseHTTPRequestHandler):
             item = event.as_dict()
             if matches(item):
                 selected.append(item)
+        # Structured events and parsed log lines are merged from different
+        # sources, so sort explicitly instead of relying on append order.
+        selected.sort(key=lambda item: sort_timestamp(item.get("ts", "")),
+                      reverse=first("sort") == "desc")
         page = selected[offset:offset + limit]
         self.send_json({
             "total": len(selected),
@@ -461,12 +488,31 @@ class ViewerHandler(BaseHTTPRequestHandler):
         })
 
 
+class ViewerServer(ThreadingHTTPServer):
+    """Local viewer server that never takes over another process's port.
+
+    Python's default HTTPServer sets allow_reuse_address, and on Windows
+    SO_REUSEADDR can let a second process bind a port that is already in use.
+    That can make the viewer appear to replace another local viewer.  Use an
+    exclusive Windows bind instead; an occupied port then falls through to the
+    next candidate in bind_server().
+    """
+
+    allow_reuse_address = False
+
+    def server_bind(self) -> None:
+        exclusive = getattr(socket, "SO_EXCLUSIVEADDRUSE", None)
+        if sys.platform == "win32" and exclusive is not None:
+            self.socket.setsockopt(socket.SOL_SOCKET, exclusive, 1)
+        super().server_bind()
+
+
 def bind_server(host: str, start_port: int, attempts: int = 20) -> ThreadingHTTPServer:
     last_error = None
     for offset in range(attempts):
         candidate = 0 if start_port == 0 else start_port + offset
         try:
-            server = ThreadingHTTPServer((host, candidate), ViewerHandler)
+            server = ViewerServer((host, candidate), ViewerHandler)
             if offset:
                 print(f"Port {start_port} 已被占用，改用 {server.server_address[1]}。")
             return server
@@ -501,8 +547,9 @@ def main() -> None:
         summary = dataset["summary"]
         server = bind_server(args.host, args.port)
         url = f"http://{args.host}:{server.server_address[1]}/"
-        print(f"診斷檢視器：{url}")
-        print(f"資料：{path}（{summary['events']} events，{summary['metrics']} metrics）")
+        print(f"診斷檢視器：{url}", flush=True)
+        print(f"資料：{path}（{summary['events']} events，{summary['metrics']} metrics）",
+              flush=True)
         print("按 Ctrl+C 停止。")
         if not args.no_browser:
             webbrowser.open(url)

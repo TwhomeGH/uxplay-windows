@@ -181,6 +181,8 @@ int main(int argc, char *argv[]) {
         remoteCommand = "diagnostics";
     } else if (startupArgs.contains(QStringLiteral("--runtime-debug"))) {
         remoteCommand = "runtime-debug";
+    } else if (startupArgs.contains(QStringLiteral("--diagnostics-viewer"))) {
+        remoteCommand = "diagnostics-viewer";
     } else if (launchUsbObs) {
         remoteCommand = "usb-obs";
     }
@@ -307,6 +309,8 @@ int main(int argc, char *argv[]) {
             window.showDiagnosticsWindow();
         } else if (command == "runtime-debug") {
             window.showRuntimeDebugWindow();
+        } else if (command == "diagnostics-viewer") {
+            window.openDiagnosticsViewer();
         } else {
             window.showAndRaise();
         }

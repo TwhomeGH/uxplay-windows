@@ -4,5 +4,17 @@
     "files.associations": {
         "translations/*.ts": "xml",
         "**/translations/*.ts": "xml"
+    },
+    "cmake.sourceDirectory": "${workspaceFolder}",
+    "cmake.buildDirectory": "${workspaceFolder}/build/vscode",
+    "cmake.cmakePath": "${config:msys2.prefix}/bin/cmake.exe",
+    "cmake.generator": "Ninja",
+    "cmake.configureOnOpen": true,
+    "cmake.configureOnEdit": false,
+    "cmake.environment": {
+        "BONJOUR_SDK_HOME": "${workspaceFolder}/Bonjour SDK",
+        "MSYSTEM": "UCRT64",
+        "MSYSTEM_PREFIX": "/ucrt64",
+        "PATH": "${config:msys2.prefix}/bin;${env:PATH}"
     }
 }
