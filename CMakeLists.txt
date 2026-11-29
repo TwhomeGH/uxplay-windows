@@ -66,6 +66,7 @@ add_executable(uxplay-windows WIN32
     src/diagnosticwindow.cpp
     src/runtimedebugwindow.cpp
     src/gpuinfo.cpp
+    src/audiodevices.cpp
     src/resources.rc
 )
 
@@ -78,7 +79,7 @@ target_link_libraries(uxplay-windows PRIVATE
 )
 
 if(WIN32)
-    target_link_libraries(uxplay-windows PRIVATE psapi dxgi d3d11)
+    target_link_libraries(uxplay-windows PRIVATE psapi dxgi d3d11 ole32)
 endif()
 
 target_include_directories(uxplay-windows PRIVATE

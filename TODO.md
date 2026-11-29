@@ -101,7 +101,7 @@
 ## Phase 3 — AirPlay 功能
 
 - [ ] PIN／密碼／allow-block 存取控制 UI；`display_pin` 改以 callback 在 GUI 顯示 PIN。
-- [ ] 音訊輸出裝置選擇（`-as`／WASAPI）。
+- [x] 音訊輸出裝置選擇（`-as`／WASAPI）。
 - [ ] 曝露錄影（`-mp4`）、HLS（`-hls`）、`-fps`、翻轉／旋轉、overscan、`-reset`、`-nc`／`-nohold`。
 - [x] 影片視窗置頂開關／記憶位置。
 - [ ] 影片視窗縮到 tray；視窗標題在地化。

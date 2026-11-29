@@ -1,5 +1,31 @@
 # ChangeHistory
 
+## 2026.11.29 15:10 收斂音訊輸出、HUD 傳輸資訊與診斷檢視器
+
+**類型**: 修正／新增
+
+### 問題 - AirPlay 音訊在 `wasapisink sync=true` 路徑可能完全沒有輸出，HUD 只有 AAC-ELD／ct／spf，`level` 也一直顯示 `-1`；診斷檢視器固定佔用 8766，關閉 App 後還會留下 process
+
+### 修改 - 音訊預設改為 arrival + 200ms jitter buffer，AirPlay timestamps 保留為診斷選項；補上 WASAPI endpoint 選擇與實際裝置回讀；修正 level peak 解析；counter 停住只記錄診斷，不自動重啟管線；HUD 增加 Audio link（received/dequeued、resend、gap、age、level）
+
+- 音訊 renderer 增加可重啟 API 與 jitter queue；移除 audio pipeline 強制 system clock
+- `audio level` 解析加入 serialized fallback，修正 `level=-1`
+- HUD 以 received 是否前進區分 idle 與真正需要提示的 age
+- 診斷檢視器改用 18766／可設定 port、Windows exclusive bind，並由 App 管理子程序
+- VS Code CMake Tools 使用獨立 `build/vscode`，帶入 Bonjour SDK 與 UCRT64 環境
+
+建置成功；i18n 檢查 319/319 通過。音訊 jitter／endpoint 的長時間穩定性仍需持續觀察。
+
+**相關檔案**:
+
+- `libuxplay/renderers/audio_renderer.c`
+- `src/mainwindow.cpp`
+- `src/settings.cpp`
+- `scripts/diagnostic_viewer.py`
+- `.vscode/settings.json`
+
+---
+
 ## 2026.11.22 03:17 收斂 API 文件測試並停止累積磁碟副本
 
 **類型**: 修正

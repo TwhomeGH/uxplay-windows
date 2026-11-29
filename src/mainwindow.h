@@ -41,6 +41,7 @@ public slots:
     void setServerEnabled(bool enabled);
     void showAndRaise();
     void showDiagnosticsWindow();
+    void openDiagnosticsViewer();
     void startUsbObs(bool minimize = false);
     void saveDiagnostics(bool showDialog = true);
     void quit();
@@ -82,6 +83,7 @@ private slots:
     void onVideoCodecChanged(int index);
     void onVideoPacingChanged(int index);
     void onAudioPacingChanged(int index);
+    void onAudioOutputChanged(int index);
     void updateVideoCodecHint();
     void onResolutionChanged();
     void updateMediaInfo(const QString &key, const QString &value);
@@ -122,7 +124,6 @@ private:
     void setHudCorner(const QString &corner);
     void setLanguage(const QString &language);
     void rebuildAirplayStream();
-    void openDiagnosticsViewer();
     void saveSettingsSoon();
     void markEngineSettingsChanged(const QString &reason);
     void refreshPendingChanges();
@@ -134,6 +135,8 @@ private:
     void populateLogMenu(QMenu *menu);
 
     QProcess *m_beacon = nullptr;
+    QProcess *m_diagnosticsViewer = nullptr;
+    bool m_diagnosticsViewerOpened = false;
 
     AppSettings m_settings;
     enum class BonjourState { Missing, Stopped, Running, Unknown };
@@ -153,6 +156,8 @@ private:
     QComboBox *m_videoCodecCombo = nullptr;
     QComboBox *m_videoPacingCombo = nullptr;
     QComboBox *m_audioPacingCombo = nullptr;
+    QComboBox *m_audioOutputCombo = nullptr;
+    QLabel *m_audioOutputHint = nullptr;
     QLabel *m_videoCodecHint = nullptr;
     QComboBox *m_resolutionCombo = nullptr;
     QComboBox *m_obsModeCombo = nullptr;
@@ -240,6 +245,8 @@ private:
     QString m_appliedEngineArguments;
     QString m_appliedVideoPacing;
     QString m_appliedAudioPacing;
+    QString m_appliedAudioOutputDevice;
+    QString m_audioActualDevice = QStringLiteral("default");
     int m_appliedWidth = -1;
     int m_appliedHeight = -1;
     bool m_inputStallActive = false;
@@ -263,12 +270,19 @@ private:
     double m_audioOutputPeak = -1.0;
     quint64 m_audioOutputAgeMs = 0;
     quint64 m_audioPushedFrames = 0;
+    quint64 m_audioSinkBuffers = 0;
     quint64 m_lastAudioGapSkips = 0;
     quint64 m_lastAudioPacketsReceived = 0;
     quint64 m_lastAudioPacketsDecoded = 0;
     quint64 m_lastAudioResendRequests = 0;
     quint64 m_lastAudioEmptyResends = 0;
     qint64 m_lastAudioStatsLogMs = 0;
+    quint64 m_lastAudioStallReceived = 0;
+    quint64 m_lastAudioStallPushed = 0;
+    quint64 m_lastAudioStallSink = 0;
+    int m_audioStallSamples = 0;
+    qint64 m_lastAudioRestartMs = 0;
+    bool m_audioPacketsAdvancing = false;
     qint64 m_lastStatsMs = 0;
     qint64 m_lastStallRebuildMs = 0;
     int m_stalledFrameSamples = 0;

@@ -43,12 +43,17 @@ public:
     QString renderer = "auto";
     QString videoCodec = "h264";
     QString videoPacing = "arrival";
-    QString audioPacing = "airplay";
+    QString audioPacing = "arrival";
+    /// WASAPI render endpoint ID; empty means the Windows default endpoint.
+    QString audioOutputDevice;
+    /// Friendly name cached for display when the endpoint is temporarily absent.
+    QString audioOutputDeviceName;
     ResolutionSettings resolution;
     VideoWindowSettings videoWindow;
     bool noHold = true;
     bool serverEnabled = true;
     bool diagnosticsEnabled = true;
+    int diagnosticsViewerPort = 18766;
     bool virtualCameraEnabled = false;
     int gpuAdapterIndex = -1;
     bool hudEnabled = false;

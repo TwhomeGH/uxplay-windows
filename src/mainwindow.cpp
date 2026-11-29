@@ -4,6 +4,7 @@
 #include "runtimedebugwindow.h"
 #include "airplayworker.h"
 #include "logging.h"
+#include "audiodevices.h"
 #include "usbobscontroller.h"
 #include "usbdeviceconnector.h"
 #include "cleanoutputwindow.h"
@@ -16,6 +17,7 @@
 #include <windows.h>
 #include <winsvc.h>
 
+#include <QInputDialog>
 #include <QProcess>
 #include <QAction>
 #include <QApplication>
@@ -229,6 +231,14 @@ MainWindow::MainWindow(QWidget *parent) : QMainWindow(parent) {
 
 MainWindow::~MainWindow() {
     m_quitting = true;
+    if (m_diagnosticsViewer) {
+        m_diagnosticsViewer->terminate();
+        if (!m_diagnosticsViewer->waitForFinished(1000)) {
+            m_diagnosticsViewer->kill();
+            m_diagnosticsViewer->waitForFinished(500);
+        }
+        m_diagnosticsViewer = nullptr;
+    }
     delete m_hudWindow;
     delete m_hudOverlay;
     m_hudOverlay = nullptr;
@@ -381,11 +391,13 @@ void MainWindow::setupUI() {
     auto *audioPacingLayout = new QHBoxLayout();
     auto *audioPacingLabel = new QLabel(tr("Audio pacing"), this);
     m_audioPacingCombo = new QComboBox(this);
-    m_audioPacingCombo->addItem(tr("AirPlay timestamps (recommended)"), "airplay");
-    m_audioPacingCombo->addItem(tr("Arrival (may tear)"), "arrival");
+    m_audioPacingCombo->addItem(tr("Arrival + jitter buffer (recommended)"), "arrival");
+    m_audioPacingCombo->addItem(tr("AirPlay timestamps (diagnostic)"), "airplay");
     m_audioPacingCombo->setToolTip(
-        tr("Arrival feeds audio as packets arrive. AirPlay timestamps keeps "
-           "the original audio PTS for comparison."));
+        tr("Arrival feeds audio through a jitter buffer and lets the sink "
+           "consume it immediately. AirPlay timestamps keeps the original "
+           "PTS for comparison; the synced path is diagnostic because it "
+           "can stop rendering on this pipeline."));
     {
         const int saved = m_audioPacingCombo->findData(m_settings.audioPacing);
         m_audioPacingCombo->setCurrentIndex(saved >= 0 ? saved : 0);
@@ -396,6 +408,45 @@ void MainWindow::setupUI() {
     audioPacingLayout->addWidget(audioPacingLabel);
     audioPacingLayout->addWidget(m_audioPacingCombo, 1);
     layout->addLayout(audioPacingLayout);
+
+    auto *audioOutputLayout = new QHBoxLayout();
+    audioOutputLayout->addWidget(new QLabel(tr("Audio output"), this));
+    m_audioOutputCombo = new QComboBox(this);
+    m_audioOutputCombo->addItem(tr("System default"), QString());
+    const QList<AudioOutputDevice> audioDevices = AudioDevices::enumerate();
+    for (const AudioOutputDevice &device : audioDevices) {
+        QString label = device.name;
+        if (device.isDefault) label += tr(" (Windows default)");
+        m_audioOutputCombo->addItem(label, device.id);
+    }
+    {
+        int saved = m_audioOutputCombo->findData(m_settings.audioOutputDevice);
+        if (saved < 0 && !m_settings.audioOutputDevice.isEmpty()) {
+            const QString name = m_settings.audioOutputDeviceName.isEmpty()
+                                     ? tr("Unavailable device")
+                                     : m_settings.audioOutputDeviceName;
+            m_audioOutputCombo->addItem(tr("%1 (unavailable)").arg(name),
+                                        m_settings.audioOutputDevice);
+            saved = m_audioOutputCombo->count() - 1;
+        }
+        m_audioOutputCombo->setCurrentIndex(saved >= 0 ? saved : 0);
+    }
+    m_audioOutputCombo->setToolTip(
+        tr("Select the WASAPI endpoint used by the AirPlay audio renderer."));
+    connect(m_audioOutputCombo,
+            QOverload<int>::of(&QComboBox::currentIndexChanged),
+            this, &MainWindow::onAudioOutputChanged);
+    audioOutputLayout->addWidget(m_audioOutputCombo, 1);
+    layout->addLayout(audioOutputLayout);
+    m_audioOutputHint = new QLabel(this);
+    m_audioOutputHint->setWordWrap(true);
+    m_audioOutputHint->setStyleSheet(QStringLiteral("color: #8a96a8;"));
+    m_audioOutputHint->setText(
+        m_settings.audioOutputDevice.isEmpty()
+            ? tr("Target: Windows default endpoint (resolved by WASAPI at engine start).")
+            : tr("Target: %1 — apply and restart the engine to switch.")
+                  .arg(m_settings.audioOutputDeviceName));
+    layout->addWidget(m_audioOutputHint);
 
     auto *resolutionLayout = new QHBoxLayout();
     auto *resolutionLabel = new QLabel(tr("Resolution"), this);
@@ -910,6 +961,13 @@ void MainWindow::updateRuntimeDebugWindow() {
                       m_settings.virtualCameraEnabled ? QStringLiteral("on")
                                                       : QStringLiteral("off"))
                  .arg(m_settings.gpuAdapterIndex);
+    const QString audioTarget = m_settings.audioOutputDevice.isEmpty()
+        ? tr("System default")
+        : m_settings.audioOutputDeviceName;
+    lines << QStringLiteral("audio output: %1").arg(audioTarget);
+    lines << QStringLiteral("audio actual: %1").arg(m_audioActualDevice.isEmpty()
+                                                        ? QStringLiteral("default")
+                                                        : m_audioActualDevice);
     lines << QStringLiteral("applied requested: %1x%2")
                  .arg(m_appliedWidth)
                  .arg(m_appliedHeight);
@@ -944,8 +1002,9 @@ void MainWindow::updateRuntimeDebugWindow() {
     get_uxplay_audio_pipeline_restarts(&m_audioPipelineRestarts);
     get_uxplay_audio_output_stats(&m_audioOutputPeak, &m_audioOutputAgeMs,
                                    &m_audioPushedFrames);
+    get_uxplay_audio_sink_buffer_count(&m_audioSinkBuffers);
     lines << QStringLiteral(
-                 "audio: received=%1 dequeued=%2 resend=%3 empty=%4 bytes=%5 gap_skips=%6 age_ms=%7 last_gap_ms=%8 restarts=%9 level=%10 output_age=%11 pushed=%12")
+                 "audio: received=%1 dequeued=%2 resend=%3 empty=%4 bytes=%5 gap_skips=%6 age_ms=%7 last_gap_ms=%8 restarts=%9 level=%10 output_age=%11 pushed=%12 sink=%13")
                  .arg(m_audioPacketsReceived)
                  .arg(m_audioPacketsDecoded)
                  .arg(m_audioResendRequests)
@@ -957,7 +1016,8 @@ void MainWindow::updateRuntimeDebugWindow() {
                  .arg(m_audioPipelineRestarts)
                  .arg(m_audioOutputPeak, 0, 'f', 4)
                  .arg(readableAudioOutputAge(m_audioOutputAgeMs))
-                 .arg(m_audioPushedFrames);
+                 .arg(m_audioPushedFrames)
+                 .arg(m_audioSinkBuffers);
     lines << QStringLiteral("decoder: %1")
                  .arg(actionValue(m_videoDecoderAction, tr("Video Decoder: ")));
     lines << QStringLiteral("renderer: %1")
@@ -1061,6 +1121,29 @@ void MainWindow::onAudioPacingChanged(int /*index*/) {
     if (m_settings.audioPacing == pacing) return;
     m_settings.audioPacing = pacing;
     markEngineSettingsChanged(QStringLiteral("audio pacing changed"));
+}
+
+void MainWindow::onAudioOutputChanged(int /*index*/) {
+    if (!m_audioOutputCombo) return;
+    const QString id = m_audioOutputCombo->currentData().toString();
+    QString name = m_audioOutputCombo->currentText();
+    name.remove(tr(" (Windows default)"));
+    if (id.isEmpty()) {
+        name = tr("System default");
+    }
+    if (m_settings.audioOutputDevice == id
+        && m_settings.audioOutputDeviceName == name) {
+        return;
+    }
+    m_settings.audioOutputDevice = id;
+    m_settings.audioOutputDeviceName = name;
+    if (m_audioOutputHint) {
+        m_audioOutputHint->setText(
+            id.isEmpty()
+                ? tr("Target: Windows default endpoint (resolved by WASAPI at engine start).")
+                : tr("Target: %1 — apply and restart the engine to switch.").arg(name));
+    }
+    markEngineSettingsChanged(QStringLiteral("audio output device changed"));
 }
 
 void MainWindow::updateVideoCodecHint() {
@@ -1631,6 +1714,21 @@ void MainWindow::onAirplayStarted() {
     m_lastEngineError.clear();
     if (m_errorLabel) m_errorLabel->setVisible(false);
     qInfo() << "UxPlay engine ready";
+    char actualDevice[512] = {0};
+    if (get_uxplay_audio_output_device(actualDevice, sizeof(actualDevice)) == 0) {
+        m_audioActualDevice = QString::fromUtf8(actualDevice);
+        if (m_audioOutputHint) {
+            QString label = m_audioActualDevice;
+            if (label.isEmpty() || label == QStringLiteral("default")) {
+                label = tr("Windows default");
+            } else {
+                const int index = m_audioOutputCombo
+                    ? m_audioOutputCombo->findData(m_audioActualDevice) : -1;
+                if (index >= 0) label = m_audioOutputCombo->itemText(index);
+            }
+            m_audioOutputHint->setText(tr("Actual: %1").arg(label));
+        }
+    }
     if (m_diagnostics) {
         m_diagnostics->event(QStringLiteral("engine"),
                              QStringLiteral("ready"));
@@ -1690,20 +1788,20 @@ void MainWindow::syncVideoWindow() {
     if (m_videoWindowHandle && !m_clientName.isEmpty()) {
         HWND window = reinterpret_cast<HWND>(m_videoWindowHandle);
         if (IsWindow(window) && IsIconic(window)) {
-            // A minimized d3d11/d3d12 sink stops presenting and applies
-            // backpressure all the way to h264parse. Restore the window as
-            // soon as a client is connected; the user can still resize it.
-            ShowWindow(window, SW_RESTORE);
-            raiseVideoWindow();
+            /* Do not fight an explicit minimize. Restoring every 250ms both
+             * steals focus and makes the window impossible to keep minimized;
+             * report it once instead and let the user decide. */
             if (!m_videoWindowMinimizedNotified) {
-                qInfo() << "AirPlay video window was minimized; restored for streaming";
+                qInfo() << "AirPlay video window is minimized; leaving it minimized";
                 if (m_diagnostics) {
                     m_diagnostics->event(
                         QStringLiteral("video"),
-                        QStringLiteral("video_window_restored"));
+                        QStringLiteral("video_window_minimized"));
                 }
                 m_videoWindowMinimizedNotified = true;
             }
+        } else {
+            m_videoWindowMinimizedNotified = false;
         }
     }
 
@@ -1745,15 +1843,16 @@ void MainWindow::raiseVideoWindow() {
         return;
     }
 
-    ShowWindow(window, SW_RESTORE);
-    /* Raise once above normal windows; do not stay topmost by default. */
-    SetWindowPos(window, HWND_TOPMOST, 0, 0, 0, 0,
+    /* A new stream may start while the user has minimized the window. Do not
+     * override that choice; only raise an already visible window. */
+    if (IsIconic(window)) {
+        return;
+    }
+
+    SetWindowPos(window, HWND_TOP, 0, 0, 0, 0,
                  SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
     if (m_settings.videoWindow.alwaysOnTop) {
         SetWindowPos(window, HWND_TOPMOST, 0, 0, 0, 0,
-                     SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
-    } else {
-        SetWindowPos(window, HWND_NOTOPMOST, 0, 0, 0, 0,
                      SWP_NOMOVE | SWP_NOSIZE | SWP_SHOWWINDOW);
     }
 
@@ -2251,6 +2350,21 @@ void MainWindow::populateLogMenu(QMenu *menu) {
     QAction *viewer = menu->addAction(tr("Open Diagnostics Viewer"));
     connect(viewer, &QAction::triggered, this,
             &MainWindow::openDiagnosticsViewer);
+
+    QAction *viewerPort =
+        menu->addAction(tr("Diagnostics Viewer Port..."));
+    connect(viewerPort, &QAction::triggered, this, [this]() {
+        bool ok = false;
+        const int port = QInputDialog::getInt(
+            this, tr("Diagnostics Viewer Port"),
+            tr("TCP port (0 = choose automatically)"),
+            m_settings.diagnosticsViewerPort, 0, 65535, 1, &ok);
+        if (!ok) {
+            return;
+        }
+        m_settings.diagnosticsViewerPort = port;
+        m_settings.save();
+    });
 }
 
 void MainWindow::openDiagnosticsViewer() {
@@ -2282,15 +2396,89 @@ void MainWindow::openDiagnosticsViewer() {
         return;
     }
 
-    QStringList arguments{script};
+    QStringList arguments{QStringLiteral("-u"), script};
+    /* Let the OS choose a free ephemeral port.  A fixed port here collides
+     * with other local diagnostic viewers (for example ReplyKit), and
+     * SO_REUSEADDR on Windows can make the viewer look like it replaced
+     * them. */
+    arguments << QStringLiteral("--port")
+              << QString::number(m_settings.diagnosticsViewerPort);
+    /* The app opens the URL after reading the actual bound port.  Python must
+     * not open a second browser tab, especially when the requested port fell
+     * back to another one. */
+    arguments << QStringLiteral("--no-browser");
     const QString lastBundle =
         m_diagnostics ? m_diagnostics->lastBundlePath() : QString();
     if (!lastBundle.isEmpty() && QFileInfo::exists(lastBundle)) {
         arguments << lastBundle;
+    } else {
+        /* No bundle from this session yet: show the live log instead of an
+         * unrelated older bundle that happens to be the newest on disk. */
+        const QString liveLog = applog::filePath();
+        if (!liveLog.isEmpty() && QFileInfo::exists(liveLog)) {
+            arguments << liveLog;
+        }
     }
-    if (!QProcess::startDetached(python, arguments)) {
+    if (m_diagnosticsViewer && m_diagnosticsViewer->state() != QProcess::NotRunning) {
+        m_diagnosticsViewer->terminate();
+        if (!m_diagnosticsViewer->waitForFinished(1000)) {
+            m_diagnosticsViewer->kill();
+            m_diagnosticsViewer->waitForFinished(500);
+        }
+    }
+    m_diagnosticsViewer = new QProcess(this);
+    m_diagnosticsViewerOpened = false;
+    m_diagnosticsViewer->setProgram(python);
+    m_diagnosticsViewer->setArguments(arguments);
+    m_diagnosticsViewer->setProcessChannelMode(QProcess::MergedChannels);
+    qInfo() << "Diagnostics viewer program:" << python;
+    qInfo() << "Diagnostics viewer args:" << arguments;
+    connect(m_diagnosticsViewer, &QProcess::readyRead, this, [this]() {
+        if (m_diagnosticsViewer) {
+            const QByteArray output = m_diagnosticsViewer->readAll();
+            if (!output.isEmpty()) {
+                qInfo().noquote() << "Diagnostics viewer:" << output.trimmed();
+                const QString text = QString::fromUtf8(output);
+                const QRegularExpressionMatch match = QRegularExpression(
+                    QStringLiteral("(http://127\\.0\\.0\\.1:\\d+/)"))
+                                                       .match(text);
+                if (match.hasMatch() && m_tray) {
+                    m_tray->showMessage(
+                        tr("Diagnostics Viewer"), match.captured(1),
+                        QSystemTrayIcon::Information, 5000);
+                    if (!m_diagnosticsViewerOpened) {
+                        m_diagnosticsViewerOpened = true;
+                        QDesktopServices::openUrl(QUrl(match.captured(1)));
+                    }
+                }
+            }
+        }
+    });
+    connect(m_diagnosticsViewer,
+            qOverload<int, QProcess::ExitStatus>(&QProcess::finished),
+            this, [this](int, QProcess::ExitStatus) {
+                if (m_diagnosticsViewer) {
+                    m_diagnosticsViewer->deleteLater();
+                    m_diagnosticsViewer = nullptr;
+                }
+            });
+    connect(m_diagnosticsViewer, &QProcess::errorOccurred, this,
+            [this](QProcess::ProcessError error) {
+                if (error == QProcess::FailedToStart) {
+                    QMessageBox::warning(
+                        this, tr("Diagnostics Viewer"),
+                        tr("Could not launch the diagnostics viewer."));
+                }
+            });
+    m_diagnosticsViewer->start();
+    if (!m_diagnosticsViewer->waitForStarted(2000)) {
+        qWarning() << "Diagnostics viewer failed to start:"
+                   << m_diagnosticsViewer->errorString();
         QMessageBox::warning(this, tr("Diagnostics Viewer"),
                              tr("Could not launch the diagnostics viewer."));
+    } else {
+        qInfo() << "Diagnostics viewer started pid"
+                << m_diagnosticsViewer->processId();
     }
 }
 
@@ -2507,6 +2695,7 @@ void MainWindow::updateFrameStats() {
     get_uxplay_audio_pipeline_restarts(&m_audioPipelineRestarts);
     get_uxplay_audio_output_stats(&m_audioOutputPeak, &m_audioOutputAgeMs,
                                    &m_audioPushedFrames);
+    get_uxplay_audio_sink_buffer_count(&m_audioSinkBuffers);
 
     const qint64 now = QDateTime::currentMSecsSinceEpoch();
     if (m_audioRecoveries > m_lastAudioGapSkips) {
@@ -2522,6 +2711,56 @@ void MainWindow::updateFrameStats() {
         }
         m_lastAudioGapSkips = m_audioRecoveries;
     }
+
+    /* Counter freeze is a diagnostic hint, not proof that the user lost
+     * audio: WASAPI/GStreamer bookkeeping can stop advancing without an
+     * audible gap.  Keep this observation in the event log instead of
+     * restarting the pipeline based on it. */
+    const bool audioReceiving =
+        m_audioPacketsReceived > m_lastAudioStallReceived;
+    m_audioPacketsAdvancing = audioReceiving;
+    const bool outputWasActive = m_lastAudioStallPushed > 0;
+    const bool outputStuck =
+        m_audioOutputPeak > -90.0
+        && m_audioOutputAgeMs != UINT64_MAX && m_audioOutputAgeMs > 2000
+        && m_audioPushedFrames == m_lastAudioStallPushed
+        && m_audioSinkBuffers == m_lastAudioStallSink;
+    if (m_streaming && audioReceiving && outputWasActive && outputStuck) {
+        ++m_audioStallSamples;
+    } else {
+        m_audioStallSamples = 0;
+    }
+    if (m_audioStallSamples >= 5 && now - m_lastAudioRestartMs > 30000) {
+        m_audioStallSamples = 0;
+        m_lastAudioRestartMs = now;
+        qWarning().noquote()
+            << QStringLiteral("[audio] counters stopped advancing: received=%1 "
+                              "pushed=%2 sink=%3 output_age_ms=%4 "
+                              "(diagnostic only; counters are not proof of ")
+                   .arg(m_audioPacketsReceived)
+                   .arg(m_audioPushedFrames)
+                   .arg(m_audioSinkBuffers)
+                   .arg(m_audioOutputAgeMs);
+        if (m_diagnostics) {
+            m_diagnostics->event(
+                QStringLiteral("audio"),
+                QStringLiteral("counters_stopped_advancing"),
+                QJsonObject{{QStringLiteral("received"),
+                             static_cast<qint64>(m_audioPacketsReceived)},
+                            {QStringLiteral("pushed"),
+                             static_cast<qint64>(m_audioPushedFrames)},
+                            {QStringLiteral("sink"),
+                             static_cast<qint64>(m_audioSinkBuffers)},
+                            {QStringLiteral("output_age_ms"),
+                             static_cast<qint64>(m_audioOutputAgeMs)},
+                            {QStringLiteral("note"),
+                             QStringLiteral("counter freeze only; not an "
+                                            "audible-stall signal")}});
+        }
+    }
+    m_lastAudioStallReceived = m_audioPacketsReceived;
+    m_lastAudioStallPushed = m_audioPushedFrames;
+    m_lastAudioStallSink = m_audioSinkBuffers;
     const bool inputAdvanced =
         m_lastInputFrameCount > 0 && inputFrames > m_lastInputFrameCount;
     if (m_lastStatsMs > 0 && now > m_lastStatsMs
@@ -2670,8 +2909,8 @@ void MainWindow::updateFrameStats() {
             audioReset ? 0 : m_audioEmptyResends - m_lastAudioEmptyResends;
         qInfo().noquote()
             << QStringLiteral("[audio] received=%1 dequeued=%2 resend=%3 "
-                              "empty=%4 bytes=%5 gap_skips=%6 age_ms=%7 last_gap_ms=%8 restarts=%9 level=%10 output_age=%11 pushed=%12 delta_received=%13 "
-                              "delta_dequeued=%14 delta_resend=%15 delta_empty=%16")
+                              "empty=%4 bytes=%5 gap_skips=%6 age_ms=%7 last_gap_ms=%8 restarts=%9 level=%10 output_age=%11 pushed=%12 sink=%13 delta_received=%14 "
+                              "delta_dequeued=%15 delta_resend=%16 delta_empty=%17")
                    .arg(m_audioPacketsReceived)
                    .arg(m_audioPacketsDecoded)
                    .arg(m_audioResendRequests)
@@ -2684,6 +2923,7 @@ void MainWindow::updateFrameStats() {
                    .arg(m_audioOutputPeak, 0, 'f', 4)
                    .arg(readableAudioOutputAge(m_audioOutputAgeMs))
                    .arg(m_audioPushedFrames)
+                   .arg(m_audioSinkBuffers)
                    .arg(deltaReceived)
                    .arg(deltaDecoded)
                    .arg(deltaResend)
@@ -2876,6 +3116,51 @@ void MainWindow::updateHud() {
         }
         lines << line(tr("Audio"), audio,
                       QStringLiteral("#FFFFFF"));
+
+        const auto compactCount = [](quint64 value) {
+            if (value >= 1000000ULL) {
+                return QStringLiteral("%1M")
+                    .arg(value / 1000000.0, 0, 'f', 1);
+            }
+            if (value >= 1000ULL) {
+                return QStringLiteral("%1k")
+                    .arg(value / 1000.0, 0, 'f', 1);
+            }
+            return QString::number(value);
+        };
+        const bool audioIdle =
+            !m_audioPacketsAdvancing
+            && (m_audioAgeMs == UINT64_MAX || m_audioAgeMs > 1000);
+        const QString audioAge =
+            audioIdle
+                ? tr("idle")
+                : (m_audioAgeMs == UINT64_MAX
+                       ? QStringLiteral("--")
+                       : QStringLiteral("%1 ms").arg(m_audioAgeMs));
+        QString level = QStringLiteral("--");
+        if (m_audioOutputAgeMs == UINT64_MAX) {
+            level = QStringLiteral("--");
+        } else if (m_audioOutputPeak > -200.0) {
+            level = QStringLiteral("%1 dB").arg(m_audioOutputPeak, 0, 'f', 0);
+        } else {
+            level = tr("silent");
+        }
+        const QString audioLink = tr(
+            "rx %1/%2 · rs %3 · gap %4 · age %5 · lvl %6")
+                                      .arg(compactCount(m_audioPacketsReceived),
+                                           compactCount(m_audioPacketsDecoded))
+                                      .arg(m_audioResendRequests)
+                                      .arg(m_audioRecoveries)
+                                      .arg(audioAge, level);
+        const QString audioColor =
+            audioIdle
+                ? QStringLiteral("#9FB3C8")
+                : (m_audioAgeMs == UINT64_MAX || m_audioAgeMs > 5000
+                       ? QStringLiteral("#FF7B72")
+                       : (m_audioAgeMs > 1000 || m_audioRecoveries > 0
+                              ? QStringLiteral("#FFB86B")
+                              : QStringLiteral("#FFFFFF")));
+        lines << line(tr("Audio link"), audioLink, audioColor);
     }
 
     presentHud(lines.join(QLatin1Char('\n')));

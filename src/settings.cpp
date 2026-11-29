@@ -129,6 +129,12 @@ AppSettings AppSettings::fromJson(const QString &path, bool *ok) {
         video.value(QStringLiteral("pacing")).toString(settings.videoPacing);
     settings.audioPacing =
         object.value(QStringLiteral("audio_pacing")).toString(settings.audioPacing);
+    settings.audioOutputDevice =
+        object.value(QStringLiteral("audio_output_device"))
+            .toString(settings.audioOutputDevice);
+    settings.audioOutputDeviceName =
+        object.value(QStringLiteral("audio_output_device_name"))
+            .toString(settings.audioOutputDeviceName);
     const bool hasVideoCodec = video.contains(QStringLiteral("codec"));
     settings.noHold = object.value(QStringLiteral("no_hold")).toBool(settings.noHold);
     settings.serverEnabled =
@@ -139,6 +145,9 @@ AppSettings AppSettings::fromJson(const QString &path, bool *ok) {
     settings.diagnosticsEnabled =
         diagnostics.value(QStringLiteral("enabled"))
             .toBool(settings.diagnosticsEnabled);
+    settings.diagnosticsViewerPort =
+        diagnostics.value(QStringLiteral("viewer_port"))
+            .toInt(settings.diagnosticsViewerPort);
 
     const QJsonObject hud = object.value(QStringLiteral("hud")).toObject();
     settings.hudMode = hud.value(QStringLiteral("mode")).toString(settings.hudMode);
@@ -258,6 +267,7 @@ bool AppSettings::save() const {
 
     QJsonObject diagnosticsObject;
     diagnosticsObject[QStringLiteral("enabled")] = diagnosticsEnabled;
+    diagnosticsObject[QStringLiteral("viewer_port")] = diagnosticsViewerPort;
 
     QJsonObject hudObject;
     hudObject[QStringLiteral("mode")] = hudMode;
@@ -283,6 +293,8 @@ bool AppSettings::save() const {
     object[QStringLiteral("ble_enabled")] = bleEnabled;
     object[QStringLiteral("force_fullscreen")] = forceFullscreen;
     object[QStringLiteral("audio_pacing")] = audioPacing;
+    object[QStringLiteral("audio_output_device")] = audioOutputDevice;
+    object[QStringLiteral("audio_output_device_name")] = audioOutputDeviceName;
     object[QStringLiteral("renderer")] = renderer;
     object[QStringLiteral("resolution")] = resolutionObject;
     object[QStringLiteral("no_hold")] = noHold;
@@ -401,6 +413,14 @@ QStringList AppSettings::engineArguments(const QString &bleFilePath, bool engine
     if (virtualCameraEnabled) {
         args << QStringLiteral("-vcam");
     }
+    QString audioSink = QStringLiteral("wasapisink");
+    if (!audioOutputDevice.isEmpty()) {
+        QString endpoint = audioOutputDevice;
+        endpoint.replace(QLatin1Char('\\'), QStringLiteral("\\\\"));
+        endpoint.replace(QLatin1Char('"'), QStringLiteral("\\\""));
+        audioSink += QStringLiteral(" device=\"%1\"").arg(endpoint);
+    }
+    args << QStringLiteral("-as") << audioSink;
     if (engineDebug) {
         args << QStringLiteral("-d");
     }
@@ -414,7 +434,7 @@ QStringList AppSettings::stripManagedArgs(const QStringList &args) {
         const QString arg = args.at(i);
         if (arg == QStringLiteral("-n") || arg == QStringLiteral("-s")
             || arg == QStringLiteral("-vs") || arg == QStringLiteral("-vd")
-            || arg == QStringLiteral("-ble")) {
+            || arg == QStringLiteral("-ble") || arg == QStringLiteral("-as")) {
             if (i + 1 < args.size() && !args.at(i + 1).startsWith(QLatin1Char('-'))) {
                 ++i;
             }
@@ -605,6 +625,12 @@ void AppSettings::sanitize() {
     resolution.refresh = qBound(1, resolution.refresh, 255);
 
     extraArgs = stripManagedArgs(extraArgs);
+
+    if (diagnosticsViewerPort == 0) {
+        /* 0 means "let the OS choose an ephemeral port". */
+    } else {
+        diagnosticsViewerPort = qBound(1024, diagnosticsViewerPort, 65535);
+    }
 
     videoWindow.width = qBound(0, videoWindow.width, 10000);
     videoWindow.height = qBound(0, videoWindow.height, 10000);

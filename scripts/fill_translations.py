@@ -156,6 +156,11 @@ translations = {
         "Renderer": "Renderer",
         "FPS": "FPS",
         "Audio": "音訊",
+        "Audio link": "音訊傳輸",
+        "rx %1/%2 · rs %3 · gap %4 · age %5 · lvl %6":
+            "接收 %1/%2 · 重送 %3 · 缺口 %4 · 延遲 %5 · 音量 %6",
+        "silent": "靜音",
+        "idle": "閒置",
         "Show all": "顯示全部",
         "Client: ": "用戶端：",
         "Status: ": "狀態：",
@@ -213,11 +218,28 @@ translations = {
         "Video Renderer": "視訊 Renderer",
         "Video pacing": "視訊節奏",
         "Audio pacing": "音訊節奏",
-        "AirPlay timestamps (recommended)": "AirPlay 時間戳（建議）",
-        "Arrival (may tear)": "依到達時間（可能撕裂）",
-        "Arrival feeds audio as packets arrive. AirPlay timestamps keeps "
-        "the original audio PTS for comparison.":
-            "音訊依封包到達時間播放；AirPlay 時間戳保留原始音訊 PTS 供比較。",
+        "Audio output": "音訊輸出",
+        "System default": "系統預設",
+        " (Windows default)": "（Windows 預設）",
+        "Unavailable device": "無法使用的裝置",
+        "%1 (unavailable)": "%1（無法使用）",
+        "Select the WASAPI endpoint used by the AirPlay audio renderer.":
+            "選擇 AirPlay 音訊 renderer 使用的 WASAPI 輸出端點。",
+        "Target: Windows default endpoint (resolved by WASAPI at engine start).":
+            "目前目標：Windows 預設端點（引擎啟動時由 WASAPI 決定）。",
+        "Target: %1 — apply and restart the engine to switch.":
+            "目前目標：%1 — 套用並重新啟動引擎後切換。",
+        "Actual: %1": "實際：%1",
+        "Windows default": "Windows 預設",
+        "Arrival + jitter buffer (recommended)":
+            "依到達時間＋抖動緩衝（建議）",
+        "AirPlay timestamps (diagnostic)": "AirPlay 時間戳（診斷用）",
+        "Arrival feeds audio through a jitter buffer and lets the sink "
+        "consume it immediately. AirPlay timestamps keeps the original "
+        "PTS for comparison; the synced path is diagnostic because it "
+        "can stop rendering on this pipeline.":
+            "音訊先經過抖動緩衝，再由音訊輸出立即取用。AirPlay 時間戳會保留原始 PTS 供比較；"
+            "同步路徑目前只作診斷，因為它在這條管線上可能停止輸出。",
         "Arrival (stable)": "依到達時間（穩定）",
         "Video is presented as frames arrive and avoids AirPlay PTS "
         "stalls. Experimental timestamp pacing is not exposed because "
@@ -266,6 +288,10 @@ translations = {
         "Open Log Folder": "開啟日誌資料夾",
         "Open Diagnostics Folder": "開啟診斷資料夾",
         "Open Diagnostics Viewer": "開啟診斷檢視器",
+        "Diagnostics Viewer Port...": "診斷檢視器連接埠...",
+        "Diagnostics Viewer Port": "診斷檢視器連接埠",
+        "TCP port (0 = choose automatically)":
+            "TCP 連接埠（0 = 自動選擇）",
         "Diagnostics Viewer": "診斷檢視器",
         "The viewer could not start. Run this from the project folder:\npython scripts/diagnostic_viewer.py":
             "無法啟動檢視器。請在專案資料夾執行：\npython scripts/diagnostic_viewer.py",

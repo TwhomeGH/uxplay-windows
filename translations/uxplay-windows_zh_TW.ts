@@ -377,951 +377,1044 @@ Data is written locally and is never uploaded. A folder is the default; ZIP is o
     <context>
         <name>MainWindow</name>
         <message>
-            <location filename="../src/mainwindow.cpp" line="250" />
-            <location filename="../src/mainwindow.cpp" line="291" />
-            <location filename="../src/mainwindow.cpp" line="642" />
-            <location filename="../src/mainwindow.cpp" line="1040" />
-            <location filename="../src/mainwindow.cpp" line="1394" />
-            <location filename="../src/mainwindow.cpp" line="1925" />
-            <location filename="../src/mainwindow.cpp" line="1944" />
-            <location filename="../src/mainwindow.cpp" line="2040" />
-            <location filename="../src/mainwindow.cpp" line="2044" />
-            <location filename="../src/mainwindow.cpp" line="2060" />
-            <location filename="../src/mainwindow.cpp" line="2128" />
-            <location filename="../src/mainwindow.cpp" line="2180" />
-            <location filename="../src/mainwindow.cpp" line="2462" />
-            <location filename="../src/mainwindow.cpp" line="2605" />
-            <location filename="../src/mainwindow.cpp" line="2937" />
-            <location filename="../src/mainwindow.cpp" line="3145" />
+            <location filename="../src/mainwindow.cpp" line="260" />
+            <location filename="../src/mainwindow.cpp" line="301" />
+            <location filename="../src/mainwindow.cpp" line="693" />
+            <location filename="../src/mainwindow.cpp" line="1103" />
+            <location filename="../src/mainwindow.cpp" line="1480" />
+            <location filename="../src/mainwindow.cpp" line="2027" />
+            <location filename="../src/mainwindow.cpp" line="2046" />
+            <location filename="../src/mainwindow.cpp" line="2142" />
+            <location filename="../src/mainwindow.cpp" line="2146" />
+            <location filename="../src/mainwindow.cpp" line="2162" />
+            <location filename="../src/mainwindow.cpp" line="2230" />
+            <location filename="../src/mainwindow.cpp" line="2282" />
+            <location filename="../src/mainwindow.cpp" line="2653" />
+            <location filename="../src/mainwindow.cpp" line="2847" />
+            <location filename="../src/mainwindow.cpp" line="3225" />
+            <location filename="../src/mainwindow.cpp" line="3433" />
             <source>uxplay-windows</source>
             <translation>uxplay-windows</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="258" />
+            <location filename="../src/mainwindow.cpp" line="268" />
             <source>Initializing...</source>
             <translation>初始化中…</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="272" />
+            <location filename="../src/mainwindow.cpp" line="282" />
             <source>Engine settings changed. Apply to restart the engine.</source>
             <translation>引擎設定已變更，套用後重新啟動引擎。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="277" />
+            <location filename="../src/mainwindow.cpp" line="287" />
             <source>Apply &amp; restart engine</source>
             <translation>套用並重新啟動引擎</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="288" />
-            <location filename="../src/mainwindow.cpp" line="1380" />
+            <location filename="../src/mainwindow.cpp" line="298" />
+            <location filename="../src/mainwindow.cpp" line="1466" />
             <source>AirPlay Name</source>
             <translation>AirPlay 名稱</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="292" />
+            <location filename="../src/mainwindow.cpp" line="302" />
             <source>Apply</source>
             <translation>套用</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="302" />
+            <location filename="../src/mainwindow.cpp" line="312" />
             <source>Enable Bluetooth Discovery</source>
             <translation>啟用藍牙探索</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="308" />
+            <location filename="../src/mainwindow.cpp" line="318" />
             <source>Force Fullscreen (must select renderer)</source>
             <translation>強制全螢幕（必須選擇 renderer）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="316" />
+            <location filename="../src/mainwindow.cpp" line="326" />
             <source>Video Renderer</source>
             <translation>視訊 Renderer</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="318" />
+            <location filename="../src/mainwindow.cpp" line="328" />
             <source>Video Renderer (Auto)</source>
             <translation>視訊 Renderer（自動）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="337" />
+            <location filename="../src/mainwindow.cpp" line="347" />
             <source>Video Codec</source>
             <translation>視訊編碼</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="340" />
+            <location filename="../src/mainwindow.cpp" line="350" />
             <source>H.264 / AVC</source>
             <translation>H.264 / AVC</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="362" />
+            <location filename="../src/mainwindow.cpp" line="372" />
             <source>Video pacing</source>
             <translation>視訊節奏</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="364" />
+            <location filename="../src/mainwindow.cpp" line="374" />
             <source>Arrival (stable)</source>
             <translation>依到達時間（穩定）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="382" />
+            <location filename="../src/mainwindow.cpp" line="392" />
             <source>Audio pacing</source>
             <translation>音訊節奏</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="387" />
-            <source>Arrival feeds audio as packets arrive. AirPlay timestamps keeps the original audio PTS for comparison.</source>
-            <translation>音訊依封包到達時間播放；AirPlay 時間戳保留原始音訊 PTS 供比較。</translation>
-        </message>
-        <message>
-            <location filename="../src/mainwindow.cpp" line="401" />
+            <location filename="../src/mainwindow.cpp" line="452" />
             <source>Resolution</source>
             <translation>解析度</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="403" />
+            <location filename="../src/mainwindow.cpp" line="454" />
             <source>Native (device)</source>
             <translation>原生（裝置）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="408" />
+            <location filename="../src/mainwindow.cpp" line="459" />
             <source>Custom</source>
             <translation>自訂</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="410" />
+            <location filename="../src/mainwindow.cpp" line="461" />
             <source>Native uses the configured width/height below; set Custom first to change them. It is a request, not an automatic device query.</source>
             <translation>原生會使用下方的寬高；請先選自訂再修改。這是請求值，不是自動查詢裝置。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="458" />
+            <location filename="../src/mainwindow.cpp" line="509" />
             <source>Off</source>
             <translation>關閉</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="459" />
+            <location filename="../src/mainwindow.cpp" line="510" />
             <source>Clean window (Window Capture)</source>
             <translation>乾淨視窗（視窗擷取）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="472" />
+            <location filename="../src/mainwindow.cpp" line="523" />
             <source>USB: not checked</source>
             <translation>USB：尚未檢查</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="474" />
+            <location filename="../src/mainwindow.cpp" line="525" />
             <source>USB: not started (press Connect)</source>
             <translation>USB：尚未啟動（按連線）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="477" />
-            <location filename="../src/mainwindow.cpp" line="2147" />
+            <location filename="../src/mainwindow.cpp" line="528" />
+            <location filename="../src/mainwindow.cpp" line="2249" />
             <source>Connect USB device</source>
             <translation>連線 USB 裝置</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="481" />
+            <location filename="../src/mainwindow.cpp" line="532" />
             <source>Clean window: press Connect USB device, then select the window in OBS.</source>
             <translation>乾淨視窗：按「連線 USB 裝置」，然後在 OBS 選擇該視窗。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="499" />
+            <location filename="../src/mainwindow.cpp" line="550" />
             <source>Edit Settings (Advanced)</source>
             <translation>編輯設定（進階）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="503" />
+            <location filename="../src/mainwindow.cpp" line="554" />
             <source>List UxPlay arguments</source>
             <translation>列出 UxPlay 參數</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="511" />
+            <location filename="../src/mainwindow.cpp" line="562" />
             <source>License Information</source>
             <translation>授權資訊</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="515" />
-            <location filename="../src/mainwindow.cpp" line="2232" />
+            <location filename="../src/mainwindow.cpp" line="566" />
+            <location filename="../src/mainwindow.cpp" line="2334" />
             <source>Open Log</source>
             <translation>開啟日誌</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="519" />
+            <location filename="../src/mainwindow.cpp" line="570" />
             <source>Open the log, choose a viewer, or open log/diagnostics folders.</source>
             <translation>開啟日誌、選擇檢視器，或開啟日誌／診斷資料夾。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="525" />
+            <location filename="../src/mainwindow.cpp" line="576" />
             <source>Keep diagnostics</source>
             <translation>保留診斷記錄</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="528" />
+            <location filename="../src/mainwindow.cpp" line="579" />
             <source>Keep recent events and metrics in memory for export.</source>
             <translation>在記憶體保留最近事件與指標，供匯出使用。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="531" />
-            <location filename="../src/mainwindow.cpp" line="677" />
+            <location filename="../src/mainwindow.cpp" line="582" />
+            <location filename="../src/mainwindow.cpp" line="728" />
             <source>Save Diagnostics</source>
             <translation>儲存診斷</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="534" />
-            <location filename="../src/mainwindow.cpp" line="680" />
+            <location filename="../src/mainwindow.cpp" line="585" />
+            <location filename="../src/mainwindow.cpp" line="731" />
             <source>Diagnostics Window</source>
             <translation>診斷視窗</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="549" />
-            <location filename="../src/mainwindow.cpp" line="682" />
+            <location filename="../src/mainwindow.cpp" line="600" />
+            <location filename="../src/mainwindow.cpp" line="733" />
             <source>Media Info HUD</source>
             <translation>媒體資訊 HUD</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="570" />
+            <location filename="../src/mainwindow.cpp" line="621" />
             <source>HUD margin</source>
             <translation>HUD 邊距</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="593" />
+            <location filename="../src/mainwindow.cpp" line="644" />
             <source>Fields...</source>
             <translation>欄位...</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="594" />
+            <location filename="../src/mainwindow.cpp" line="645" />
             <source>Choose which lines the HUD shows.</source>
             <translation>選擇 HUD 要顯示的欄位。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="601" />
-            <location filename="../src/mainwindow.cpp" line="728" />
+            <location filename="../src/mainwindow.cpp" line="652" />
+            <location filename="../src/mainwindow.cpp" line="779" />
             <source>Rebuild AirPlay stream</source>
             <translation>重建 AirPlay 串流</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="603" />
+            <location filename="../src/mainwindow.cpp" line="654" />
             <source>Stop and restart the engine if the video window is frozen or missing.</source>
             <translation>影片視窗凍結或消失時，停止並重新啟動 engine。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="622" />
+            <location filename="../src/mainwindow.cpp" line="673" />
             <source>Settings</source>
             <translation>設定</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="623" />
+            <location filename="../src/mainwindow.cpp" line="674" />
             <source>Edit extra_args in settings.json, then restart to apply.</source>
             <translation>在 settings.json 編輯 extra_args，重新啟動後套用。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="645" />
+            <location filename="../src/mainwindow.cpp" line="696" />
             <source>Show Settings</source>
             <translation>顯示設定</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="647" />
+            <location filename="../src/mainwindow.cpp" line="698" />
             <source>Media Info</source>
             <translation>媒體資訊</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="648" />
-            <location filename="../src/mainwindow.cpp" line="1261" />
+            <location filename="../src/mainwindow.cpp" line="699" />
+            <location filename="../src/mainwindow.cpp" line="1347" />
             <source>Client: -</source>
             <translation>用戶端：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="649" />
-            <location filename="../src/mainwindow.cpp" line="1262" />
+            <location filename="../src/mainwindow.cpp" line="700" />
+            <location filename="../src/mainwindow.cpp" line="1348" />
             <source>Connections: 0</source>
             <translation>連線數：0</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="650" />
+            <location filename="../src/mainwindow.cpp" line="701" />
             <source>Status: Not connected</source>
             <translation>狀態：未連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="651" />
-            <location filename="../src/mainwindow.cpp" line="1200" />
+            <location filename="../src/mainwindow.cpp" line="702" />
+            <location filename="../src/mainwindow.cpp" line="1286" />
             <source>Video Codec: -</source>
             <translation>視訊編碼：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="652" />
-            <location filename="../src/mainwindow.cpp" line="1201" />
+            <location filename="../src/mainwindow.cpp" line="703" />
+            <location filename="../src/mainwindow.cpp" line="1287" />
             <source>Video Decoder: -</source>
             <translation>視訊解碼器：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="653" />
-            <location filename="../src/mainwindow.cpp" line="1202" />
+            <location filename="../src/mainwindow.cpp" line="704" />
+            <location filename="../src/mainwindow.cpp" line="1288" />
             <source>Video Renderer: -</source>
             <translation>視訊 Renderer：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="654" />
-            <location filename="../src/mainwindow.cpp" line="1203" />
+            <location filename="../src/mainwindow.cpp" line="705" />
+            <location filename="../src/mainwindow.cpp" line="1289" />
             <source>Stream Size: -</source>
             <translation>串流尺寸：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="655" />
-            <location filename="../src/mainwindow.cpp" line="1204" />
+            <location filename="../src/mainwindow.cpp" line="706" />
+            <location filename="../src/mainwindow.cpp" line="1290" />
             <source>Audio Codec: -</source>
             <translation>音訊編碼：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="656" />
-            <location filename="../src/mainwindow.cpp" line="1205" />
+            <location filename="../src/mainwindow.cpp" line="707" />
+            <location filename="../src/mainwindow.cpp" line="1291" />
             <source>Audio Format: -</source>
             <translation>音訊格式：-</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="664" />
-            <location filename="../src/mainwindow.cpp" line="3183" />
+            <location filename="../src/mainwindow.cpp" line="715" />
+            <location filename="../src/mainwindow.cpp" line="3471" />
             <source>Stop AirPlay</source>
             <translation>停止 AirPlay</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="665" />
-            <location filename="../src/mainwindow.cpp" line="1952" />
-            <location filename="../src/mainwindow.cpp" line="1989" />
+            <location filename="../src/mainwindow.cpp" line="716" />
+            <location filename="../src/mainwindow.cpp" line="2054" />
+            <location filename="../src/mainwindow.cpp" line="2091" />
             <source>USB Clean Output (experimental)</source>
             <translation>USB 乾淨輸出（實驗性）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="667" />
+            <location filename="../src/mainwindow.cpp" line="718" />
             <source>Logs &amp; Diagnostics</source>
             <translation>日誌與診斷</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="542" />
-            <location filename="../src/mainwindow.cpp" line="668" />
+            <location filename="../src/mainwindow.cpp" line="593" />
+            <location filename="../src/mainwindow.cpp" line="719" />
             <source>Runtime Debug</source>
             <translation>執行時除錯</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="672" />
+            <location filename="../src/mainwindow.cpp" line="723" />
             <source>Keep recent diagnostics</source>
             <translation>保留近期診斷</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="686" />
+            <location filename="../src/mainwindow.cpp" line="737" />
             <source>Video always on top</source>
             <translation>影片永遠置頂</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="691" />
+            <location filename="../src/mainwindow.cpp" line="742" />
             <source>Language</source>
             <translation>語言</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="692" />
+            <location filename="../src/mainwindow.cpp" line="743" />
             <source>System language</source>
             <translation>跟隨系統</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="694" />
+            <location filename="../src/mainwindow.cpp" line="745" />
             <source>English</source>
             <translation>英文</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="696" />
+            <location filename="../src/mainwindow.cpp" line="747" />
             <source>Traditional Chinese</source>
             <translation>繁體中文</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="704" />
+            <location filename="../src/mainwindow.cpp" line="755" />
             <source>HUD position</source>
             <translation>HUD 位置</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="705" />
+            <location filename="../src/mainwindow.cpp" line="756" />
             <source>Top left</source>
             <translation>左上</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="707" />
+            <location filename="../src/mainwindow.cpp" line="758" />
             <source>Top right</source>
             <translation>右上</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="709" />
+            <location filename="../src/mainwindow.cpp" line="760" />
             <source>Bottom left</source>
             <translation>左下</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="711" />
+            <location filename="../src/mainwindow.cpp" line="762" />
             <source>Bottom right</source>
             <translation>右下</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="725" />
+            <location filename="../src/mainwindow.cpp" line="776" />
             <source>HUD fields</source>
             <translation>HUD 欄位</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="730" />
+            <location filename="../src/mainwindow.cpp" line="781" />
             <source>Restart</source>
             <translation>重新啟動</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="731" />
+            <location filename="../src/mainwindow.cpp" line="782" />
             <source>Quit</source>
             <translation>結束</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="815" />
+            <location filename="../src/mainwindow.cpp" line="866" />
             <source>Audio Format: </source>
             <translation>音訊格式：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="840" />
+            <location filename="../src/mainwindow.cpp" line="891" />
             <source>USB: </source>
             <translation>USB: </translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1041" />
-            <location filename="../src/mainwindow.cpp" line="1078" />
+            <location filename="../src/mainwindow.cpp" line="1104" />
+            <location filename="../src/mainwindow.cpp" line="1164" />
             <source>HEVC needs height above 1080p; this resolution will use H.264.</source>
             <translation>HEVC 需要高度高於 1080p；此解析度會使用 H.264。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1075" />
+            <location filename="../src/mainwindow.cpp" line="1161" />
             <source>H.264 only: HEVC is not advertised to the client.</source>
             <translation>僅 H.264：不會向用戶端宣告 HEVC。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="339" />
+            <location filename="../src/mainwindow.cpp" line="349" />
             <source>HEVC / H.265 (experimental; may freeze)</source>
             <translation>HEVC / H.265（實驗性；可能凍結）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="342" />
+            <location filename="../src/mainwindow.cpp" line="352" />
             <source>HEVC requires a requested height above 1080p (for example 4K). At 1080p the client uses H.264 even when HEVC is enabled. HEVC is experimental in this build; use H.264 if the video freezes.</source>
             <translation>HEVC 需要請求高度高於 1080p（例如 4K）。在 1080p 時，即使啟用 HEVC，用戶端仍會使用 H.264。此版本的 HEVC 為實驗性；若畫面凍結，請改用 H.264。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="366" />
+            <location filename="../src/mainwindow.cpp" line="376" />
             <source>Video is presented as frames arrive and avoids AirPlay PTS stalls. Experimental timestamp pacing is not exposed because d3d11videosink sync=true stops after a few frames even with a local 60 Hz timeline.</source>
             <translation>影片依實際到達的影格呈現，避免 AirPlay PTS 卡住。實驗性的時間戳節奏未開放，因為即使本機 60 Hz 時間軸正確，d3d11videosink sync=true 仍會在幾帧後停止。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="384" />
-            <source>AirPlay timestamps (recommended)</source>
-            <translation>AirPlay 時間戳（建議）</translation>
+            <location filename="../src/mainwindow.cpp" line="413" />
+            <source>Audio output</source>
+            <translation>音訊輸出</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="385" />
-            <source>Arrival (may tear)</source>
-            <translation>依到達時間（可能撕裂）</translation>
+            <location filename="../src/mainwindow.cpp" line="415" />
+            <location filename="../src/mainwindow.cpp" line="965" />
+            <location filename="../src/mainwindow.cpp" line="1132" />
+            <source>System default</source>
+            <translation>系統預設</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="455" />
+            <location filename="../src/mainwindow.cpp" line="419" />
+            <location filename="../src/mainwindow.cpp" line="1130" />
+            <source> (Windows default)</source>
+            <translation>（Windows 預設）</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="426" />
+            <source>Unavailable device</source>
+            <translation>無法使用的裝置</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="428" />
+            <source>%1 (unavailable)</source>
+            <translation>%1（無法使用）</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="435" />
+            <source>Select the WASAPI endpoint used by the AirPlay audio renderer.</source>
+            <translation>選擇 AirPlay 音訊 renderer 使用的 WASAPI 輸出端點。</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="446" />
+            <location filename="../src/mainwindow.cpp" line="1143" />
+            <source>Target: Windows default endpoint (resolved by WASAPI at engine start).</source>
+            <translation>目前目標：Windows 預設端點（引擎啟動時由 WASAPI 決定）。</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="447" />
+            <location filename="../src/mainwindow.cpp" line="1144" />
+            <source>Target: %1 — apply and restart the engine to switch.</source>
+            <translation>目前目標：%1 — 套用並重新啟動引擎後切換。</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="506" />
             <source>OBS output</source>
             <translation>OBS 輸出</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="460" />
+            <location filename="../src/mainwindow.cpp" line="511" />
             <source>Virtual camera (use AirPlay option below)</source>
             <translation>虛擬攝影機（請用下方 AirPlay 選項）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="485" />
+            <location filename="../src/mainwindow.cpp" line="536" />
             <source>AirPlay virtual camera (experimental)</source>
             <translation>AirPlay 虛擬攝影機（實驗性）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="488" />
+            <location filename="../src/mainwindow.cpp" line="539" />
             <source>Publishes the AirPlay video to the SWVCamMediaSource virtual camera. Apply engine changes to start or stop it.</source>
             <translation>將 AirPlay 畫面發布到 SWVCamMediaSource 虛擬攝影機；套用引擎變更後生效。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="544" />
+            <location filename="../src/mainwindow.cpp" line="595" />
             <source>Open the raw runtime state, counters and recent structured events.</source>
             <translation>開啟原始執行時狀態、計數器與最近結構化事件。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="552" />
+            <location filename="../src/mainwindow.cpp" line="603" />
             <source>Show media information using the selected HUD display mode.</source>
             <translation>使用選定的 HUD 顯示方式顯示媒體資訊。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="558" />
+            <location filename="../src/mainwindow.cpp" line="609" />
             <source>HUD display</source>
             <translation>HUD 顯示方式</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="560" />
+            <location filename="../src/mainwindow.cpp" line="611" />
             <source>Separate window</source>
             <translation>獨立視窗</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="561" />
+            <location filename="../src/mainwindow.cpp" line="612" />
             <source>Video overlay (legacy)</source>
             <translation>影片疊層（舊實作）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="563" />
+            <location filename="../src/mainwindow.cpp" line="614" />
             <source>The legacy overlay follows the video window. If video presentation stalls, switch back to the separate window.</source>
             <translation>舊疊層會跟隨影片視窗。若畫面呈現停滯，請切回獨立視窗。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1082" />
+            <location filename="../src/mainwindow.cpp" line="1168" />
             <source>HEVC is experimental in this build; if the video freezes, switch to H.264.</source>
             <translation>此版本的 HEVC 為實驗性；若畫面凍結，請改用 H.264。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1199" />
+            <location filename="../src/mainwindow.cpp" line="1285" />
             <source>Status: %1</source>
             <translation>狀態：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1215" />
+            <location filename="../src/mainwindow.cpp" line="1301" />
             <source>Status: Streaming</source>
             <translation>狀態：串流中</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1219" />
+            <location filename="../src/mainwindow.cpp" line="1305" />
             <source>Video Codec: %1</source>
             <translation>視訊編碼：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1221" />
-            <location filename="../src/mainwindow.cpp" line="2720" />
+            <location filename="../src/mainwindow.cpp" line="1307" />
+            <location filename="../src/mainwindow.cpp" line="2963" />
             <source>Video Decoder: %1</source>
             <translation>視訊解碼器：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1223" />
+            <location filename="../src/mainwindow.cpp" line="1309" />
             <source>Video Renderer: %1</source>
             <translation>視訊 Renderer：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1225" />
+            <location filename="../src/mainwindow.cpp" line="1311" />
             <source>Stream Size: %1</source>
             <translation>串流尺寸：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1238" />
+            <location filename="../src/mainwindow.cpp" line="1324" />
             <source>Audio Codec: %1</source>
             <translation>音訊編碼：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1240" />
+            <location filename="../src/mainwindow.cpp" line="1326" />
             <source>Audio Format: %1</source>
             <translation>音訊格式：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1294" />
+            <location filename="../src/mainwindow.cpp" line="1380" />
             <source>Client: %1</source>
             <translation>用戶端：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1295" />
+            <location filename="../src/mainwindow.cpp" line="1381" />
             <source>unknown</source>
             <translation>未知</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1302" />
+            <location filename="../src/mainwindow.cpp" line="1388" />
             <source>Status: Connected</source>
             <translation>狀態：已連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1310" />
+            <location filename="../src/mainwindow.cpp" line="1396" />
             <source>Device connected</source>
             <translation>裝置已連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1311" />
+            <location filename="../src/mainwindow.cpp" line="1397" />
             <source>A device connected</source>
             <translation>有裝置已連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1332" />
+            <location filename="../src/mainwindow.cpp" line="1418" />
             <source>Device disconnected</source>
             <translation>裝置已中斷</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1338" />
-            <location filename="../src/mainwindow.cpp" line="1619" />
-            <location filename="../src/mainwindow.cpp" line="1878" />
+            <location filename="../src/mainwindow.cpp" line="1424" />
+            <location filename="../src/mainwindow.cpp" line="1705" />
+            <location filename="../src/mainwindow.cpp" line="1980" />
             <source>Not connected</source>
             <translation>未連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1357" />
+            <location filename="../src/mainwindow.cpp" line="1443" />
             <source>A device</source>
             <translation>有裝置</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1358" />
+            <location filename="../src/mainwindow.cpp" line="1444" />
             <source>Connection rejected</source>
             <translation>連線被拒絕</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1371" />
+            <location filename="../src/mainwindow.cpp" line="1457" />
             <source>Connections: %1</source>
             <translation>連線數：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1381" />
+            <location filename="../src/mainwindow.cpp" line="1467" />
             <source>Enter a name for this AirPlay receiver.</source>
             <translation>請輸入此 AirPlay 接收器的名稱。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1395" />
+            <location filename="../src/mainwindow.cpp" line="1481" />
             <source>AirPlay name saved. Apply engine changes to use it.</source>
             <translation>已儲存 AirPlay 名稱，套用引擎變更後生效。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1546" />
+            <location filename="../src/mainwindow.cpp" line="1632" />
             <source>Waiting for stream</source>
             <translation>等待串流</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1926" />
+            <location filename="../src/mainwindow.cpp" line="1723" />
+            <source>Windows default</source>
+            <translation>Windows 預設</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="1729" />
+            <source>Actual: %1</source>
+            <translation>實際：%1</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="2028" />
             <source>Starting AirPlay</source>
             <translation>正在啟動 AirPlay</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1926" />
+            <location filename="../src/mainwindow.cpp" line="2028" />
             <source>Stopping AirPlay</source>
             <translation>正在停止 AirPlay</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1940" />
+            <location filename="../src/mainwindow.cpp" line="2042" />
             <source>Stop USB Clean Output</source>
             <translation>停止 USB 乾淨輸出</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1945" />
+            <location filename="../src/mainwindow.cpp" line="2047" />
             <source>USB Clean Output started. Add it in OBS with Window Capture.</source>
             <translation>USB 乾淨輸出已啟動。請在 OBS 以視窗擷取加入。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="1986" />
+            <location filename="../src/mainwindow.cpp" line="2088" />
             <source>Cancel USB check</source>
             <translation>取消 USB 檢查</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2010" />
+            <location filename="../src/mainwindow.cpp" line="2112" />
             <source>
 USB uses the iPad's only port. Unplug to charge, or use a PD dock.</source>
             <translation>
 USB 佔用 iPad 唯一的連接埠。若要充電請拔除，或使用 PD 擴充座。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2017" />
+            <location filename="../src/mainwindow.cpp" line="2119" />
             <source>Reconnect USB device</source>
             <translation>重新連線 USB 裝置</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2030" />
+            <location filename="../src/mainwindow.cpp" line="2132" />
             <source>iPad is not charging (%1W adapter); USB uses its only port. Unplug to charge, or use a PD dock.</source>
             <translation>iPad 未充電（%1W 變壓器）；USB 佔用其唯一連接埠。若要充電請拔除，或使用 PD 擴充座。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2036" />
+            <location filename="../src/mainwindow.cpp" line="2138" />
             <source>iPad battery is low (%1%).</source>
             <translation>iPad 電量偏低（%1%）。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2045" />
+            <location filename="../src/mainwindow.cpp" line="2147" />
             <source>USB ready: %1</source>
             <translation>USB 就緒：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2057" />
+            <location filename="../src/mainwindow.cpp" line="2159" />
             <source>Retry USB connection</source>
             <translation>重試 USB 連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2129" />
+            <location filename="../src/mainwindow.cpp" line="2231" />
             <source>Virtual camera is not implemented yet. Use Clean window for now.</source>
             <translation>虛擬攝影機尚未實作，請先使用乾淨視窗。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2181" />
+            <location filename="../src/mainwindow.cpp" line="2283" />
             <source>Rebuilding AirPlay stream...</source>
             <translation>正在重建 AirPlay 串流…</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2235" />
+            <location filename="../src/mainwindow.cpp" line="2337" />
             <source>Open Log With...</source>
             <translation>以其他程式開啟日誌...</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2239" />
+            <location filename="../src/mainwindow.cpp" line="2341" />
             <source>Open Log Folder</source>
             <translation>開啟日誌資料夾</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2244" />
+            <location filename="../src/mainwindow.cpp" line="2346" />
             <source>Open Diagnostics Folder</source>
             <translation>開啟診斷資料夾</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2248" />
+            <location filename="../src/mainwindow.cpp" line="2350" />
             <source>Open Diagnostics Viewer</source>
             <translation>開啟診斷檢視器</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2276" />
-            <location filename="../src/mainwindow.cpp" line="2289" />
+            <location filename="../src/mainwindow.cpp" line="2355" />
+            <source>Diagnostics Viewer Port...</source>
+            <translation>診斷檢視器連接埠...</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="2359" />
+            <source>Diagnostics Viewer Port</source>
+            <translation>診斷檢視器連接埠</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="2360" />
+            <source>TCP port (0 = choose automatically)</source>
+            <translation>TCP 連接埠（0 = 自動選擇）</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="2393" />
+            <location filename="../src/mainwindow.cpp" line="2447" />
+            <location filename="../src/mainwindow.cpp" line="2469" />
+            <location filename="../src/mainwindow.cpp" line="2477" />
             <source>Diagnostics Viewer</source>
             <translation>診斷檢視器</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2277" />
+            <location filename="../src/mainwindow.cpp" line="2394" />
             <source>The viewer could not start. Run this from the project folder:
 python scripts/diagnostic_viewer.py</source>
             <translation>無法啟動檢視器。請在專案資料夾執行：
 python scripts/diagnostic_viewer.py</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2290" />
+            <location filename="../src/mainwindow.cpp" line="2470" />
+            <location filename="../src/mainwindow.cpp" line="2478" />
             <source>Could not launch the diagnostics viewer.</source>
             <translation>無法啟動診斷檢視器。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2426" />
-            <location filename="../src/mainwindow.cpp" line="2797" />
+            <location filename="../src/mainwindow.cpp" line="2617" />
+            <location filename="../src/mainwindow.cpp" line="3040" />
             <source>Client</source>
             <translation>用戶端</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2427" />
-            <location filename="../src/mainwindow.cpp" line="2810" />
+            <location filename="../src/mainwindow.cpp" line="2618" />
+            <location filename="../src/mainwindow.cpp" line="3053" />
             <source>Status</source>
             <translation>狀態</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2428" />
+            <location filename="../src/mainwindow.cpp" line="2619" />
             <source>Video codec</source>
             <translation>視訊編碼</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2429" />
+            <location filename="../src/mainwindow.cpp" line="2620" />
             <source>Output size</source>
             <translation>輸出尺寸</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2430" />
-            <location filename="../src/mainwindow.cpp" line="2834" />
+            <location filename="../src/mainwindow.cpp" line="2621" />
+            <location filename="../src/mainwindow.cpp" line="3077" />
             <source>Decoder</source>
             <translation>解碼器</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2431" />
-            <location filename="../src/mainwindow.cpp" line="2840" />
+            <location filename="../src/mainwindow.cpp" line="2622" />
+            <location filename="../src/mainwindow.cpp" line="3083" />
             <source>Renderer</source>
             <translation>Renderer</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2432" />
-            <location filename="../src/mainwindow.cpp" line="2859" />
+            <location filename="../src/mainwindow.cpp" line="2623" />
+            <location filename="../src/mainwindow.cpp" line="3102" />
             <source>FPS</source>
             <translation>FPS</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2433" />
-            <location filename="../src/mainwindow.cpp" line="2874" />
+            <location filename="../src/mainwindow.cpp" line="2624" />
+            <location filename="../src/mainwindow.cpp" line="3117" />
             <source>Audio</source>
             <translation>音訊</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2446" />
+            <location filename="../src/mainwindow.cpp" line="2637" />
             <source>Show all</source>
             <translation>顯示全部</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2463" />
+            <location filename="../src/mainwindow.cpp" line="2654" />
             <source>Restart uxplay-windows to apply the language change.</source>
             <translation>請重新啟動 uxplay-windows 以套用語言變更。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2606" />
+            <location filename="../src/mainwindow.cpp" line="2848" />
             <source>Video stalled; automatic rebuild is disabled. Press "Rebuild AirPlay stream" if it does not recover.</source>
             <translation>畫面停住；自動重建已停用。若沒有自行恢復，請按「重建 AirPlay 串流」。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2756" />
+            <location filename="../src/mainwindow.cpp" line="2999" />
             <source>Waiting for AirPlay client...</source>
             <translation>等待 AirPlay 用戶端…</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2799" />
+            <location filename="../src/mainwindow.cpp" line="3042" />
             <source>Client: </source>
             <translation>用戶端：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2804" />
+            <location filename="../src/mainwindow.cpp" line="3047" />
             <source>Status: </source>
             <translation>狀態：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2813" />
+            <location filename="../src/mainwindow.cpp" line="3056" />
             <source>Video</source>
             <translation>視訊</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="797" />
-            <location filename="../src/mainwindow.cpp" line="934" />
-            <location filename="../src/mainwindow.cpp" line="2815" />
+            <location filename="../src/mainwindow.cpp" line="848" />
+            <location filename="../src/mainwindow.cpp" line="995" />
+            <location filename="../src/mainwindow.cpp" line="3058" />
             <source>Video Codec: </source>
             <translation>視訊編碼：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="801" />
-            <location filename="../src/mainwindow.cpp" line="2826" />
-            <location filename="../src/mainwindow.cpp" line="2892" />
+            <location filename="../src/mainwindow.cpp" line="852" />
+            <location filename="../src/mainwindow.cpp" line="3069" />
+            <location filename="../src/mainwindow.cpp" line="3180" />
             <source>waiting</source>
             <translation>等待中</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2828" />
+            <location filename="../src/mainwindow.cpp" line="3071" />
             <source>Output</source>
             <translation>輸出</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2829" />
+            <location filename="../src/mainwindow.cpp" line="3072" />
             <source>%1  (requested %2)</source>
             <translation>%1（請求 %2）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="806" />
-            <location filename="../src/mainwindow.cpp" line="959" />
-            <location filename="../src/mainwindow.cpp" line="2836" />
+            <location filename="../src/mainwindow.cpp" line="857" />
+            <location filename="../src/mainwindow.cpp" line="1022" />
+            <location filename="../src/mainwindow.cpp" line="3079" />
             <source>Video Decoder: </source>
             <translation>視訊解碼器：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="807" />
-            <location filename="../src/mainwindow.cpp" line="961" />
-            <location filename="../src/mainwindow.cpp" line="2842" />
+            <location filename="../src/mainwindow.cpp" line="858" />
+            <location filename="../src/mainwindow.cpp" line="1024" />
+            <location filename="../src/mainwindow.cpp" line="3085" />
             <source>Video Renderer: </source>
             <translation>視訊 Renderer：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2850" />
+            <location filename="../src/mainwindow.cpp" line="3093" />
             <source>%1 (%2, age %3 ms)</source>
             <translation>%1（%2，frame age %3 ms）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="814" />
-            <location filename="../src/mainwindow.cpp" line="2863" />
+            <location filename="../src/mainwindow.cpp" line="865" />
+            <location filename="../src/mainwindow.cpp" line="3106" />
             <source>Audio Codec: </source>
             <translation>音訊編碼：</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2894" />
+            <location filename="../src/mainwindow.cpp" line="394" />
+            <source>Arrival + jitter buffer (recommended)</source>
+            <translation>依到達時間＋抖動緩衝（建議）</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="395" />
+            <source>AirPlay timestamps (diagnostic)</source>
+            <translation>AirPlay 時間戳（診斷用）</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="397" />
+            <source>Arrival feeds audio through a jitter buffer and lets the sink consume it immediately. AirPlay timestamps keeps the original PTS for comparison; the synced path is diagnostic because it can stop rendering on this pipeline.</source>
+            <translation>音訊先經過抖動緩衝，再由音訊輸出立即取用。AirPlay 時間戳會保留原始 PTS 供比較；同步路徑目前只作診斷，因為它在這條管線上可能停止輸出。</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="3136" />
+            <source>idle</source>
+            <translation>閒置</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="3146" />
+            <source>silent</source>
+            <translation>靜音</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="3148" />
+            <source>rx %1/%2 · rs %3 · gap %4 · age %5 · lvl %6</source>
+            <translation>接收 %1/%2 · 重送 %3 · 缺口 %4 · 延遲 %5 · 音量 %6</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="3163" />
+            <source>Audio link</source>
+            <translation>音訊傳輸</translation>
+        </message>
+        <message>
+            <location filename="../src/mainwindow.cpp" line="3182" />
             <source>Output: %1   (requested %2)</source>
             <translation>輸出：%1（請求 %2）</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2922" />
+            <location filename="../src/mainwindow.cpp" line="3210" />
             <source>Since last AirPlay connection</source>
             <translation>自上次 AirPlay 連線起</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2923" />
+            <location filename="../src/mainwindow.cpp" line="3211" />
             <source>Last 1 hour</source>
             <translation>最近 1 小時</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2931" />
+            <location filename="../src/mainwindow.cpp" line="3219" />
             <source>Could not save diagnostics.</source>
             <translation>無法儲存診斷。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2935" />
+            <location filename="../src/mainwindow.cpp" line="3223" />
             <source>Diagnostics</source>
             <translation>診斷</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2946" />
-            <location filename="../src/mainwindow.cpp" line="2955" />
+            <location filename="../src/mainwindow.cpp" line="3234" />
+            <location filename="../src/mainwindow.cpp" line="3243" />
             <source>Diagnostics saved</source>
             <translation>診斷已儲存</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2956" />
+            <location filename="../src/mainwindow.cpp" line="3244" />
             <source>Recent diagnostics were saved.</source>
             <translation>已儲存近期診斷。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2959" />
+            <location filename="../src/mainwindow.cpp" line="3247" />
             <source>The bundle is generated locally and redacted, but review it before sharing. It contains logs, settings, events, metrics and system information.</source>
             <translation>此診斷包在本機產生並已遮蔽敏感資訊，但分享前仍請自行檢查。內容包含日誌、設定、事件、指標與系統資訊。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2963" />
+            <location filename="../src/mainwindow.cpp" line="3251" />
             <source>Open folder</source>
             <translation>開啟資料夾</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="2965" />
+            <location filename="../src/mainwindow.cpp" line="3253" />
             <source>Copy path</source>
             <translation>複製路徑</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3146" />
+            <location filename="../src/mainwindow.cpp" line="3434" />
             <source>Windows woke from sleep. Restarting to refresh AirPlay discovery.</source>
             <translation>Windows 已從睡眠喚醒，正在重新啟動以更新 AirPlay 探索。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3158" />
+            <location filename="../src/mainwindow.cpp" line="3446" />
             <source>AirPlay stopped</source>
             <translation>AirPlay 已停止</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3160" />
+            <location filename="../src/mainwindow.cpp" line="3448" />
             <source>Engine failing - see log</source>
             <translation>Engine 發生錯誤 — 請看日誌</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3163" />
+            <location filename="../src/mainwindow.cpp" line="3451" />
             <source>UxPlay server starting...</source>
             <translation>UxPlay 伺服器啟動中…</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3166" />
+            <location filename="../src/mainwindow.cpp" line="3454" />
             <source>Streaming: %1</source>
             <translation>串流中：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3167" />
+            <location filename="../src/mainwindow.cpp" line="3455" />
             <source>Connected: %1</source>
             <translation>已連線：%1</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3170" />
+            <location filename="../src/mainwindow.cpp" line="3458" />
             <source>UxPlay server running - waiting for connection</source>
             <translation>UxPlay 伺服器執行中 — 等待連線</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3179" />
+            <location filename="../src/mainwindow.cpp" line="3467" />
             <source>Open uxplay-windows on login: ON</source>
             <translation>登入時開啟 uxplay-windows：開</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3180" />
+            <location filename="../src/mainwindow.cpp" line="3468" />
             <source>Open uxplay-windows on login: OFF</source>
             <translation>登入時開啟 uxplay-windows：關</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3184" />
+            <location filename="../src/mainwindow.cpp" line="3472" />
             <source>Start AirPlay</source>
             <translation>開始 AirPlay</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3298" />
+            <location filename="../src/mainwindow.cpp" line="3586" />
             <source>Bonjour Service Not Running</source>
             <translation>Bonjour 服務未執行</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3299" />
+            <location filename="../src/mainwindow.cpp" line="3587" />
             <source>Bonjour Service is installed but could not be started.
 
 Open Services (services.msc), start 'Bonjour Service', then relaunch uxplay-windows.</source>
@@ -1330,12 +1423,12 @@ Open Services (services.msc), start 'Bonjour Service', then relaunch uxplay-wind
 請開啟服務（services.msc），啟動「Bonjour Service」，然後重新啟動 uxplay-windows。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3307" />
+            <location filename="../src/mainwindow.cpp" line="3595" />
             <source>Bonjour Service Required</source>
             <translation>需要 Bonjour 服務</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3308" />
+            <location filename="../src/mainwindow.cpp" line="3596" />
             <source>Bonjour Service is required for discovery (mDNS). It is not installed.
 
 Do you want to install it now?</source>
@@ -1344,33 +1437,33 @@ Do you want to install it now?</source>
 要立即安裝嗎？</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3314" />
+            <location filename="../src/mainwindow.cpp" line="3602" />
             <source>Bonjour Service Missing</source>
             <translation>缺少 Bonjour 服務</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3315" />
+            <location filename="../src/mainwindow.cpp" line="3603" />
             <source>Bonjour Service is required. The application will now exit.</source>
             <translation>需要 Bonjour 服務，應用程式即將結束。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3320" />
+            <location filename="../src/mainwindow.cpp" line="3608" />
             <source>Installing Bonjour Service</source>
             <translation>正在安裝 Bonjour 服務</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3321" />
+            <location filename="../src/mainwindow.cpp" line="3609" />
             <source>Starting installation of 'Bonjour Service'. Follow any UAC prompt.</source>
             <translation>正在開始安裝「Bonjour Service」，請依照 UAC 提示操作。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3326" />
-            <location filename="../src/mainwindow.cpp" line="3342" />
+            <location filename="../src/mainwindow.cpp" line="3614" />
+            <location filename="../src/mainwindow.cpp" line="3630" />
             <source>Installation Failed</source>
             <translation>安裝失敗</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3327" />
+            <location filename="../src/mainwindow.cpp" line="3615" />
             <source>Failed to install 'Bonjour Service'.
 
 The application will now exit.</source>
@@ -1379,7 +1472,7 @@ The application will now exit.</source>
 應用程式即將結束。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3343" />
+            <location filename="../src/mainwindow.cpp" line="3631" />
             <source>Bonjour Service was installed but could not be started.
 
 Open Services (services.msc), start 'Bonjour Service', then relaunch uxplay-windows.</source>
@@ -1388,12 +1481,12 @@ Open Services (services.msc), start 'Bonjour Service', then relaunch uxplay-wind
 請開啟服務（services.msc），啟動「Bonjour Service」，然後重新啟動 uxplay-windows。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3353" />
+            <location filename="../src/mainwindow.cpp" line="3641" />
             <source>Bonjour Service Status Unknown</source>
             <translation>Bonjour 服務狀態未知</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3354" />
+            <location filename="../src/mainwindow.cpp" line="3642" />
             <source>Could not query Bonjour Service status (access denied or service manager unavailable).
 
 Discovery may still work. Check the log for details.</source>
@@ -1402,12 +1495,12 @@ Discovery may still work. Check the log for details.</source>
 探索仍可能可用，請查看日誌了解詳情。</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3375" />
+            <location filename="../src/mainwindow.cpp" line="3663" />
             <source>Restart Failed</source>
             <translation>重新啟動失敗</translation>
         </message>
         <message>
-            <location filename="../src/mainwindow.cpp" line="3376" />
+            <location filename="../src/mainwindow.cpp" line="3664" />
             <source>Could not restart uxplay-windows.
 
 Please close and open it manually.</source>
@@ -1625,25 +1718,25 @@ Please close and open it manually.</source>
     <context>
         <name>main</name>
         <message>
-            <location filename="../src/main.cpp" line="214" />
-            <location filename="../src/main.cpp" line="235" />
+            <location filename="../src/main.cpp" line="216" />
+            <location filename="../src/main.cpp" line="237" />
             <source>uxplay-windows is already running.
 Check the system tray.</source>
             <translation>uxplay-windows 已在執行。
 請查看系統托盤。</translation>
         </message>
         <message>
-            <location filename="../src/main.cpp" line="220" />
+            <location filename="../src/main.cpp" line="222" />
             <source>Another uxplay-windows instance is still running.</source>
             <translation>仍有另一個 uxplay-windows 實例在執行。</translation>
         </message>
         <message>
-            <location filename="../src/main.cpp" line="278" />
+            <location filename="../src/main.cpp" line="280" />
             <source>Error</source>
             <translation>錯誤</translation>
         </message>
         <message>
-            <location filename="../src/main.cpp" line="279" />
+            <location filename="../src/main.cpp" line="281" />
             <source>System tray not available.</source>
             <translation>系統托盤不可用。</translation>
         </message>
